@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>الصفحة غير موجودة | جرعة دواء</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 1rem; padding: 1.5rem; box-sizing: border-box; background: #01204e; color: #fff; font: 1.0625rem/1.75 "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; }
+      h1, p { margin: 0; }
+      a { justify-self: start; margin-top: 1rem; padding: 0.7rem 1.75rem; border-radius: 999px; background: #fff; color: #01204e; font-weight: 600; text-decoration: none; }
+      a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <h1>الصفحة غير موجودة</h1>
+    <p>قد يكون الرابط قديماً أو غير مكتمل.</p>
+    <a href="/">العودة إلى الرئيسية</a>
+    <script>
+      const parts = location.pathname.split("/").filter(Boolean);
+      const english = parts.slice(0, 2).includes("en");
+      const link = document.querySelector("a");
+      const home = (root) => { link.href = root + (english ? "en/" : ""); };
+      if (english) {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+        document.title = "Page not found | Med Dose";
+        document.querySelector("h1").textContent = "Page not found";
+        document.querySelector("p").textContent = "The link may be old or incomplete.";
+        link.textContent = "Back to home";
+      }
+      home("/");
+      // On username.github.io/repository/ the site starts inside the first folder.
+      if (parts.length && location.hostname.endsWith("github.io")) {
+        const root = "/" + parts[0] + "/";
+        fetch(root + "share.jpg", { method: "HEAD" }).then((r) => { if (r.ok) home(root); }).catch(() => {});
+      }
+    </script>
+  </body>
+</html>
