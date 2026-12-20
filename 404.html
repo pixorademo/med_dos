@@ -33,7 +33,7 @@
       // On username.github.io/repository/ the site starts inside the first folder.
       if (parts.length && location.hostname.endsWith("github.io")) {
         const root = "/" + parts[0] + "/";
-        fetch(root + "share.jpg", { method: "HEAD" }).then((r) => { if (r.ok) home(root); }).catch(() => {});
+        fetch(root + "med-dose-social-preview.png", { method: "HEAD" }).then((r) => { if (r.ok) home(root); }).catch(() => {});
       }
     </script>
   </body>
