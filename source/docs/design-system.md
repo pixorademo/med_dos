@@ -377,7 +377,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
 
 ## 8. Token map for Phase 3
 
-The changes needed in `src/styles/tokens.css` when this system is approved:
+This system is approved. Phase 3 implements it with these changes to `src/styles/tokens.css`:
 
 ```css
 /* add */

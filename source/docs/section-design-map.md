@@ -49,7 +49,7 @@ Page order, from `src/pages/`:
 
 - **Now:**
   - Navy band, white H1, lead, primary "Explore our capabilities" (to the home Capabilities section) and secondary "Partner with us" (to the home Partnerships section).
-  - From 1280 px the 3D render of capsule packs fills the band behind the text, masked with a gradient. Below 1280 px it sits under the text.
+  - The existing 3D render of unbranded capsule packs, vials and cartons is the hero image.
 - **Layout:**
   - Split 6 + 6 on desktop: text at the start, image at the end.
   - The block is at least 640 px high on desktop, with the text vertically centred.
@@ -57,7 +57,7 @@ Page order, from `src/pages/`:
 - **Hierarchy:** H1 "نربط الأسواق العالمية بالسوق السعودي" (hero scale: AR 50 / EN 56) → lead (20 px, white/85) → buttons.
 - **Visual:**
   - Navy background, no gradient.
-  - The image takes the **signature capsule crop: the only one on the whole website** (4:5 on desktop). It is a contained image beside the text, replacing the full-bleed masked background (the direction allows no gradients or overlays).
+  - The image takes the **signature capsule crop: the only one on the whole website** (4:5 on desktop). It is the existing 3D render, shown as a contained image beside the text. No gradients, image overlays or full-bleed masked backgrounds.
   - Primary button: white with navy text. Secondary: white outline.
 - **Imagery:** unbranded product and packaging (the current render qualifies). No people, no DNA.
 - **CTAs:**
