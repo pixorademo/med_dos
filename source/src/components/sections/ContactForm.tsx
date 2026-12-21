@@ -19,9 +19,8 @@ function validate(v: Inquiry): Errors {
   return errors;
 }
 
-/** `variant="card"` is the homepage form; the contact page keeps the default panel. */
-export function ContactForm({ variant = "panel" }: { variant?: "panel" | "card" }) {
-  const card = variant === "card";
+/** The inquiry form on the contact page, on a white card. */
+export function ContactForm() {
   const { t, lang } = useLanguage();
   const f = t.form;
   const form = useRef<HTMLFormElement>(null);
@@ -75,18 +74,18 @@ export function ContactForm({ variant = "panel" }: { variant?: "panel" | "card" 
 
   const feedback = status === "idle" || status === "sending" ? null : f[status];
   return (
-    <form id="inquiry-form" ref={form} onSubmit={onSubmit} noValidate className={card ? "grid gap-6 rounded-card border border-line bg-white p-5 sm:p-8 lg:p-10" : "grid gap-5 rounded-panel bg-white p-5 sm:p-9"}>
+    <form id="inquiry-form" ref={form} onSubmit={onSubmit} noValidate className="grid gap-6 rounded-card border border-line bg-white p-5 sm:p-8 lg:p-10">
       <SelectField {...bind("topic")}>
         {topics.map((k) => <option key={k} value={k}>{f.topics[k]}</option>)}
       </SelectField>
-      <div className={`grid items-start sm:grid-cols-2 ${card ? "gap-6" : "gap-5"}`}>
+      <div className="grid items-start gap-6 sm:grid-cols-2">
         <TextField {...bind("name")} autoComplete="name" required />
         <TextField {...bind("company")} autoComplete="organization" />
       </div>
       <TextField {...bind("email")} type="email" autoComplete="email" required dir="ltr" className={lang === "ar" ? "text-right" : "text-left"} />
       <TextAreaField {...bind("message")} required />
-      <div className={card ? "border-t border-line pt-6" : "contents"}>
-        <PrimaryButton type="submit" disabled={status === "sending"} className={card ? "w-full sm:w-auto" : "sm:justify-self-start"}>
+      <div className="border-t border-line pt-6">
+        <PrimaryButton type="submit" disabled={status === "sending"} className="w-full sm:w-auto">
           {status === "sending" ? f.sending : f.submit}
         </PrimaryButton>
       </div>

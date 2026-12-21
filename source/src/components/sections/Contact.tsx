@@ -34,7 +34,7 @@ export function Contact({ page = false }: { page?: boolean }) {
         <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
           <h2 id="contact-title">{c.formTitle}</h2>
           <p className="mt-4 max-w-prose text-lg">{c.guidance}</p>
-          <div className="mt-8"><ContactForm variant="card" /></div>
+          <div className="mt-8"><ContactForm /></div>
         </div>
         <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pe-12">
           <h2 id="topics-title">{c.categoriesTitle}</h2>

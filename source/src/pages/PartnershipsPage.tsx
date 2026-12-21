@@ -48,7 +48,7 @@ export default function PartnershipsPage() {
             );
           })}
         </ol>
-        <p className="mt-12 max-w-prose border-s-4 border-line ps-4 text-[0.9375rem] leading-[1.6] lg:mt-16">{p.note}</p>
+        <p className="mt-12 max-w-prose border-s-4 border-line ps-4 text-[0.9375rem] leading-[1.6] text-muted lg:mt-16">{p.note}</p>
       </SectionContainer>
       <PartnershipInquiry />
     </>
