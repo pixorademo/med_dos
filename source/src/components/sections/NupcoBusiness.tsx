@@ -7,13 +7,13 @@ export function NupcoBusiness() {
   const m = t.model;
   return (
     <SectionContainer tone="navy" labelledBy="nupco-title">
-      <div className="grid items-center gap-x-20 gap-y-8 lg:grid-cols-[auto_1fr]">
-        <p aria-hidden="true" className="font-display text-7xl font-semibold leading-none text-white sm:text-8xl lg:text-[10rem]">{m.nupcoYear}</p>
-        <div>
+      <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8">
+        <p aria-hidden="true" className="font-display text-[4.5rem] font-semibold leading-none text-white sm:text-8xl lg:col-span-5 lg:text-[7.5rem]">{m.nupcoYear}</p>
+        <div className="lg:col-span-7">
           <h2 id="nupco-title">{m.nupcoTitle}</h2>
           <p className="mt-5 max-w-prose text-lg">{m.nupcoText}</p>
-          <ul className="mt-6 max-w-prose divide-y divide-white/25 border-y border-white/25">
-            {m.nupcoWork.map((w) => <li key={w} className="py-3.5 font-semibold text-white">{w}</li>)}
+          <ul className="mt-8 max-w-prose border-t border-white/15">
+            {m.nupcoWork.map((w) => <li key={w} className="border-b border-white/15 py-4 font-semibold leading-normal text-white">{w}</li>)}
           </ul>
         </div>
       </div>

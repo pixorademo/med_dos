@@ -14,9 +14,9 @@ export default function BusinessModelPage() {
     <>
       <PageHeader title={m.title} text={m.pageText} image={images.cartons} imageAlt={m.imageAlt} />
       <SectionContainer labelledBy="flow-title">
-        <div className="mb-12 grid items-end gap-x-20 gap-y-5 lg:mb-16 lg:grid-cols-[1fr_1.4fr]">
-          <h2 id="flow-title">{m.flowTitle}</h2>
-          <p className="max-w-prose text-lg">{m.flowText}</p>
+        <div className="mb-10 grid gap-y-5 lg:mb-16 lg:grid-cols-12 lg:gap-x-8">
+          <h2 id="flow-title" className="lg:col-span-5 lg:pe-8">{m.flowTitle}</h2>
+          <p className="max-w-prose text-lg lg:col-span-7 lg:text-xl lg:leading-[1.7]">{m.flowText}</p>
         </div>
         <OperatingFlow />
       </SectionContainer>

@@ -1,17 +1,7 @@
-import { ContentCard } from "@/components/ui/ContentCard";
 import { useLanguage } from "@/hooks/useLanguage";
 
-/** Short connector between steps: points down on small screens, along the reading direction on large ones. */
-function Connector() {
-  return (
-    <svg viewBox="0 0 48 16" aria-hidden="true" className="mx-auto my-5 h-4 w-12 rotate-90 fill-none stroke-teal stroke-[3] lg:my-0 lg:rotate-0 rtl:lg:rotate-180">
-      <path d="M2 8h42M37 2l7 6-7 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /**
- * Homepage connector: a 2px teal arrow. It points down while the nodes stack, and along the
+ * Flow connector (homepage and business model page): a 2px teal arrow. It points down while the nodes stack, and along the
  * reading direction from 1024px (towards the left in Arabic).
  */
 function FlowArrow({ rtl }: { rtl: boolean }) {
@@ -66,26 +56,29 @@ export function OperatingFlow({ layout = "page" }: { layout?: "page" | "home" })
     );
   }
 
+  const partner = "rounded-card border border-line bg-white p-6 sm:p-8 lg:p-7 xl:p-8";
   return (
-    <ol aria-label={m.flowLabel} className="grid lg:grid-cols-[1fr_4.5rem_1.35fr_4.5rem_1fr]">
-      <ContentCard as="li" title={m.source.title} className="lg:mt-6 lg:self-start">
-        <p>{m.source.text}</p>
-      </ContentCard>
-      <li aria-hidden="true" className="lg:pt-20"><Connector /></li>
-      <li className="overflow-hidden rounded-panel bg-navy text-white">
-        <div className="p-7 lg:p-9">
-          <h3 className="text-2xl text-white">{m.company.title}</h3>
-          <p className="mt-2 text-lg text-white/85">{m.company.text}</p>
+    <ol aria-label={m.flowLabel} className="grid lg:grid-cols-[1fr_auto_1.35fr_auto_1fr] lg:items-center">
+      <li className={partner}>
+        <h3 className="text-lg lg:text-xl">{m.source.title}</h3>
+        <p className="mt-2">{m.source.text}</p>
+      </li>
+      <FlowArrow rtl={lang === "ar"} />
+      <li className="rounded-card bg-navy p-3 text-white sm:p-4">
+        <div className="px-3 pb-6 pt-3 sm:px-4 lg:px-5 lg:pt-5 xl:px-7 xl:pt-7">
+          <h3 className="text-2xl text-white lg:text-[1.75rem]">{m.company.title}</h3>
+          <p className="mt-3 text-lg text-white/85">{m.company.text}</p>
         </div>
-        <div className="m-2 rounded-[1.625rem] bg-tint px-5 py-5 text-ink lg:px-7">
-          <h3 className="text-lg">{m.logistics.title}</h3>
+        <div className="rounded-[0.5rem] bg-white px-5 py-5 text-ink xl:px-6">
+          <h3 className="text-base text-navy">{m.logistics.title}</h3>
           <p className="mt-1">{m.logistics.text}</p>
         </div>
       </li>
-      <li aria-hidden="true" className="lg:pt-20"><Connector /></li>
-      <ContentCard as="li" title={m.destination.title} className="lg:mt-6 lg:self-start">
-        <p>{m.destination.text}</p>
-      </ContentCard>
+      <FlowArrow rtl={lang === "ar"} />
+      <li className={partner}>
+        <h3 className="text-lg lg:text-xl">{m.destination.title}</h3>
+        <p className="mt-2">{m.destination.text}</p>
+      </li>
     </ol>
   );
 }
