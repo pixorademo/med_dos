@@ -67,35 +67,35 @@ export const en: DeepString<typeof ar> = {
     items: [
       {
         title: "Government and institutional business",
-        text: "Following NUPCO opportunities, taking part in tenders and supplying pharmaceutical products to the government healthcare sector.",
+        text: "Tenders and supply for the government healthcare sector.",
         detail: "This area serves the institutional sector and government healthcare procurement, including our NUPCO business, which began in 2024.",
         activities: ["Following NUPCO opportunities", "Tender participation", "Pharmaceutical supply"],
         note: "",
       },
       {
         title: "International partnerships",
-        text: "Commercial collaboration with international pharmaceutical manufacturers and assessment of opportunities in the Saudi market.",
+        text: "Collaboration with international pharmaceutical manufacturers.",
         detail: "We work with manufacturers seeking opportunities in the Kingdom, for both registered medicines and eligible unregistered products.",
         activities: ["Commercial collaboration", "Opportunity assessment"],
         note: "",
       },
       {
         title: "Regulatory affairs and market access",
-        text: "Coordinating registration pathways and special import permit applications for eligible unregistered critical medicines.",
+        text: "Coordinating registration and import permit pathways.",
         detail: "We coordinate the regulatory pathway according to the product’s status: registration, or a special import permit application if it is an eligible unregistered critical medicine.",
         activities: ["Registration pathway coordination", "Special import permit applications"],
         note: "Subject to the requirements and approval of the Saudi Food and Drug Authority (SFDA).",
       },
       {
         title: "Pharmaceutical supply chain and logistics",
-        text: "Import coordination, warehousing with third-party logistics (3PL) providers and distribution planning.",
+        text: "From import coordination to distribution planning.",
         detail: "We support reliable supply by coordinating the stages from import to distribution, while third-party logistics (3PL) providers handle warehousing.",
         activities: ["Import coordination", "Third-party warehousing", "Distribution planning"],
         note: "",
       },
       {
         title: "Sales and business development",
-        text: "Market assessment, portfolio development, tender opportunity identification and commercial execution.",
+        text: "Market assessment and commercial execution.",
         detail: "This area covers studying the market, choosing products and opportunities, and carrying out the commercial work.",
         activities: ["Market assessment", "Portfolio development", "Tender opportunity identification", "Commercial execution"],
         note: "",
@@ -104,7 +104,7 @@ export const en: DeepString<typeof ar> = {
   },
   model: {
     title: "Our business model",
-    text: "We coordinate the healthcare supply chain between the manufacturer, logistics providers and government healthcare entities. The diagram shows the role of each party.",
+    text: "We coordinate pharmaceutical supply between international manufacturers and the government healthcare sector. Our role covers coordinating regulatory pathways and imports, taking part in tenders and planning distribution, while warehousing is outsourced to third-party logistics (3PL) providers.",
     link: "Business model details",
     imageAlt: "Illustration of shipping cartons on pallets and racking",
     flowLabel: "The route from manufacturer to the government healthcare sector",
@@ -173,6 +173,7 @@ export const en: DeepString<typeof ar> = {
     title: "Contact us",
     text: "Use the form to send your inquiry or partnership proposal.",
     pageText: "We welcome inquiries from government and institutional entities, and partnership proposals from pharmaceutical manufacturers.",
+    homeCta: "Go to the inquiry form",
     categoriesTitle: "Inquiry topics",
     categories: [
       { title: "Manufacturer partnerships", text: "For manufacturers seeking opportunities in the Saudi market." },

@@ -1,10 +1,11 @@
 # Section design map
 
-**Status:** approved as proposed on 21 December 2026 (Phase 2). This is the implementation guide. Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. The other sections are not implemented yet.
+**Status:** approved as proposed on 21 December 2026 (Phase 2) and implemented in Phases 3–11: the header, navigation, home hero and footer (Phase 3), the homepage sections (Phase 4), the About, Capabilities, Business model, Partnerships, Contact and Not-found pages (Phases 5–10), and the homepage content architecture (Phase 11). This document describes the site as built.
 
-- The content stays exactly as it is in `src/translations/ar.ts` and `en.ts`. Nothing here adds or rewrites copy.
+- **Homepage and inner pages:** the homepage introduces Med Dose and points to the detail. Each homepage section is a short summary with a link or button to the inner page that holds the full content. The diagram, the scope of collaboration, the SFDA notes and the inquiry form appear only on the inner pages.
+- The copy lives in `src/translations/ar.ts` and `en.ts`. Nothing here adds copy. Phase 11 shortened the homepage-only texts (capability phrases, business model summary) and added one homepage key (`contact.homeCta`); inner-page texts are unchanged.
 - Values (colours, sizes, radii) refer to [design-system.md](design-system.md). The reasons are in [design-direction.md](design-direction.md). "Ref" points to [benchmark-report.md](benchmark-report.md).
-- "Now" describes the source as built on 21 December 2026, before Phase 3.
+- "Now", where it still appears in the inner-page sections, describes the source before Phase 3 (21 December 2026), for the record of what changed.
 
 Page order, from `src/pages/`:
 
@@ -71,63 +72,53 @@ Page order, from `src/pages/`:
 
 ## 3. Company overview (home)
 
-`CompanyOverview.tsx` (summary mode)
+`CompanyOverview.tsx` (homepage mode)
 
-- **Now:** a capsule image at the end; H2, text, milestones 2020 and 2024 in blue, and a "More about the company" link.
-- **Layout:**
-  - Split 7 (text) + 5 (image).
-  - The milestones sit in a row with 64 px between them, under the text.
-- **Hierarchy:** H2 → paragraph (lead size) → figures (2020, 2024 at 64 px in `blue`, labels below) → text link.
+- **Role:** a concise introduction: who Med Dose is, established in 2020, pharmaceutical supply and distribution, focused on the institutional sector and government healthcare procurement. The milestones, areas of business, mission, vision and operations are on the About page.
+- **Layout:** split 7 (text) + 5 (image) from 768 px.
+- **Hierarchy:** H2 → one paragraph at lead size → text link.
 - **Visual:**
   - White background.
-  - The image is a **4:3 rectangle with a 16 px radius** (now a capsule). The capsule crop is reserved for the home hero.
-- **Imagery:** vials or cartons, unbranded (current render).
-- **CTA:** a standalone text link (teal underline) to the About page.
-- **Mobile:** the image goes under the text at 4:3. The figures stay in one row (both fit at 48 px).
-- **Ref:** YIACO's "Who we are" proximity of facts to the summary. The figures follow the design system's verified-only rule.
+  - The image is a **4:3 rectangle with a 16 px radius**. The capsule crop is reserved for the home hero.
+- **Imagery:** the unbranded vials render (current).
+- **CTA:** a standalone text link (teal underline), "More about the company", to the About page.
+- **Mobile:** the image goes under the text at 4:3.
 
 ## 4. Capabilities (home)
 
 `Capabilities.tsx`
 
-- **Now:** a heading block, then a two-column list of five capabilities (title + text), each linking to its section on the capabilities page.
+- **Role:** a scannable overview of the five areas. Each row gives the title and a short identifying phrase; the detail, activities and SFDA note are on the Capabilities page.
 - **Layout:** the **numbered index** pattern from the published site:
-  - heading block in 4 columns;
-  - a list of five rows in 8 columns, each row showing number, title and short text;
+  - heading block in 4 columns (sticky from 1024 px);
+  - a list of five rows in 8 columns, each row showing number, title and phrase;
   - divided by 1 px `line`.
-- **Hierarchy:** H2 + lead → rows: "01" (`teal-text`, 22 px / 600) → title (H3, navy, link) → text (ink).
+- **Hierarchy:** H2 + lead → rows: "01" (`teal-text`, 22 px / 600) → title (H3, navy, link) → phrase (ink).
 - **Visual:**
   - Tint background.
   - No cards. On hover the row title gets its teal underline and the row background becomes white.
-  - The published site's first-row navy panel is not used; all rows are equal.
 - **Imagery:** none. This is an index.
-- **CTAs:** each title links to `capabilities/#id` (current). One closing text link, "Capability details".
+- **CTAs:** each title links to its section, `capabilities/#id`, in the same order and with the same IDs. One closing text link, "Capability details".
 - **Mobile:** single column. The number sits above the title.
 - **Ref:** the published Med Dose home (01–05 numbering); Kohl & Frisch's checklist scannability.
 
 ## 5. Business model (home)
 
-`BusinessModel.tsx` (uses the flow from `OperatingFlow.tsx`)
+`BusinessModel.tsx`
 
-- **Now:** heading and text, then the flow diagram (manufacturer → Med Dose with 3PL → government sector) and a link.
-- **Layout:**
-  - The heading block runs full width (text max 38rem).
-  - The **diagram spans all 12 columns**: three nodes with two teal connectors.
-- **Hierarchy:** H2 → lead → diagram → text link "Business model details".
-- **Visual:**
-  - White background.
-  - The Med Dose node is navy (white text) and slightly larger. Partner nodes are white with `line` borders. The 3PL node sits inside the navy node in a white inner card.
-  - Connectors are 2 px teal arrows that flip in RTL.
-- **Imagery:** none. The diagram is the image.
-- **CTA:** a text link to the business model page.
-- **Mobile:** the nodes stack vertically with down arrows; the 3PL card stays inside the Med Dose node.
-- **Ref:** Med& process steps (making the operation visible). Avoid Kohl & Frisch's facility map: Med Dose has no facilities.
+- **Role:** a short, factual summary of Med Dose's role: coordinating pharmaceutical supply between international manufacturers and the government healthcare sector, with warehousing outsourced to third-party logistics providers. The operating-flow diagram, the NUPCO business and the responsibilities table are on the Business model page; the homepage does not repeat the diagram.
+- **Layout:** split 5 + 7: the H2 at the start, the summary and link at the end.
+- **Hierarchy:** H2 → summary at lead size → text link "Business model details".
+- **Visual:** white background, between the tint Capabilities section and the navy Why Med Dose band.
+- **Imagery:** none.
+- **CTA:** a text link to the Business model page.
+- **Mobile:** single column.
 
 ## 6. Why Med Dose
 
 `WhyMedDose.tsx`
 
-- **Now:** a navy band with an H2 and three items (title + text), divided by lines.
+- **Role:** the three verified points, which appear only on the homepage: an established sales channel (NUPCO business since 2024), dedicated sales, operations and logistics teams, and a flexible logistics model with third-party warehousing.
 - **Layout:** H2 at the start, then three columns (4 + 4 + 4), with 1 px white/15 dividers between columns.
 - **Hierarchy:** H2 (white) → item title (H3, white) → text (white/85).
 - **Visual:**
@@ -137,39 +128,34 @@ Page order, from `src/pages/`:
 - **Imagery:** none.
 - **CTA:** none. The next section is the partnership invitation.
 - **Mobile:** items stack with horizontal dividers.
-- **Ref:** Med&'s "why partners choose" intent, reduced from six claims to Med Dose's three verified ones.
+- **Ref:** Med&'s "why partners choose" intent, reduced to Med Dose's three verified points.
 
 ## 7. Partnerships (home)
 
-`Partnerships.tsx`, `InvitationPanel.tsx`
+`Partnerships.tsx` (the `Partnerships` component; it does not use `InvitationPanel`)
 
-- **Now:** a teal band (navy text) with the H2, text and button, plus a white inner card listing the scope and the SFDA note.
-- **Layout:** the band holds two columns: invitation (start) and the white scope card (end).
-- **Hierarchy:** H2 → lead → primary button → the card: H3 "Scope of collaboration" → two scope items → the SFDA note in `muted`.
+- **Role:** a concise invitation to international pharmaceutical manufacturers. The scope of collaboration, the role in the Saudi market, the SFDA note and the inquiry checklist are on the Partnerships page.
+- **Layout:** one teal band: the H2 and text in 8 columns at the start, the button in 4 at the end, vertically centred.
+- **Hierarchy:** H2 → lead → primary button.
 - **Visual:**
-  - `teal` band, radius reduced to **24 px** (from 32 / 48).
-  - Navy primary button; the inner card at 12 px radius.
-  - This is the page's **only** teal band.
+  - `teal` band with a **24 px** radius, navy text, navy primary button.
+  - This is the homepage's **only** teal band.
 - **Imagery:** none.
-- **CTA:** "Contact us about a partnership" opens the contact form with the partnership topic pre-selected (current).
-- **Mobile:** the card goes under the invitation, and the button goes full width.
+- **CTA:** "Contact us about a partnership" opens the contact form with the partnership topic pre-selected.
+- **Mobile:** the button goes under the text, full width.
 - **Ref:** Kohl & Frisch and Med& closing contact bands; Med&'s audience-specific CTA wording.
 
 ## 8. Contact (home)
 
-`Contact.tsx`, `ContactForm.tsx`
+`Contact.tsx` (homepage mode)
 
-- **Now:** a tint section with the heading and text at the start, and the form card at the end.
-- **Layout:** split 5 (heading, text, guidance) + 7 (form on a white card).
-- **Hierarchy:** H2 → text → guidance (`muted`) │ form: topic → name / organisation (two columns ≥768) → email → message → submit.
-- **Visual:**
-  - Form fields per the design system (52 px, `field` border, 8 px radius).
-  - The card is white with a `line` border and a 12 px radius.
-  - The status message uses the success, warning or danger styles.
+- **Role:** a short contact invitation. The inquiry form, its topics and guidance are only on the Contact page.
+- **Layout:** split 7 + 5 from 1024 px: the H2, the text and the button at the start; the company name and country at the end, aligned to the bottom, above a 1 px `line`.
+- **Hierarchy:** H2 "Contact us" → text (the welcome to government, institutional and manufacturer inquiries) → primary button.
+- **Visual:** tint background, no card.
 - **Imagery:** none.
-- **CTA:** "Send inquiry" (primary). On narrow screens it's full width.
-- **Mobile:** the form goes under the text, and every field is full width.
-- **Ref:** Med&'s topic-first form (already the pattern here); YIACO's enquiry-type field.
+- **CTA:** "Go to the inquiry form" (primary) opens the Contact page at `#inquiry-form`. The section keeps the `contact` anchor.
+- **Mobile:** single column; the button is full width and the company details follow.
 
 ## 9. About page
 
@@ -222,7 +208,7 @@ Page order, from `src/pages/`:
 `BusinessModelPage.tsx`: `OperatingFlow`, `NupcoBusiness`, `Responsibilities`
 
 - **Operating flow:**
-  - the full-width diagram (as on the home page, section 5) under an H2 "From manufacturer to healthcare" and lead;
+  - the full-width diagram under an H2 "From manufacturer to healthcare" and lead: three nodes (12 px radius) with two 2 px teal connectors that flip in RTL; the Med Dose node is navy with the 3PL card inside it in white. This is the only place the diagram appears;
   - this is the page's centrepiece: give it 120 px above and below.
 - **NUPCO business:**
   - a navy band, split 5 + 7;
@@ -276,7 +262,7 @@ This is the manufacturer page: Med Dose's equivalent of Kohl & Frisch's "Manufac
   - at the start, "Inquiry topics" as three divided items (title + text) and the guidance note;
   - at the end, the form card ("Inquiry form").
 - **Visual:**
-  - as in section 8;
+  - the form is a white card with a `line` border and a 12 px radius; fields per the design system (52 px, `field` border, 8 px radius); the status message uses the success, warning or danger styles;
   - the selected topic in the form matches the three topics listed (partnership, government or institutional, business) plus "Other topic".
 - **Contact details:** the content has no phone, email or address. Don't add any until the client supplies verified details (Med&'s placeholder phone number shows the risk).
 - **CTA:** "Send inquiry".
@@ -310,6 +296,6 @@ This is the manufacturer page: Med Dose's equivalent of Kohl & Frisch's "Manufac
 - **Capsule crop:** exactly one on the whole site, the home hero image. Every other image is rectangular with a 16 px radius. Pills only for buttons and the language switch.
 - **Numbers:** "01"–"05" (capabilities), "01"–"04" (partnership path), the years 2020 and 2024. Nothing else.
 - **CTAs:**
-  - only two actions exist sitewide: *explore* (capabilities, details pages) and *contact about a partnership / send inquiry*;
+  - only two actions exist sitewide: *explore* (capabilities, details pages) and *contact about a partnership / send inquiry* (the homepage's "Go to the inquiry form" leads to the form on the Contact page);
   - every partnership CTA pre-selects the topic.
 - **Both languages:** every section is checked in Arabic and English at 390 / 768 / 1024 / 1440 px.

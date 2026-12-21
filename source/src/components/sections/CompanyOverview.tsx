@@ -35,21 +35,13 @@ export function CompanyOverview({ detailed = false, action }: { detailed?: boole
     );
   }
 
-  // Homepage: text in 7 columns, a 4:3 rectangular image in 5.
+  // Homepage: a concise introduction in 7 columns, a 4:3 rectangular image in 5. The milestones stay on the About page.
   return (
     <SectionContainer id="about" labelledBy="about-title">
       <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7 lg:pe-12">
           <h2 id="about-title" className="max-w-prose">{a.title}</h2>
           <p className="mt-6 max-w-prose text-lg leading-[1.75] lg:text-xl lg:leading-[1.7]">{a.text}</p>
-          <dl className="mt-10 grid max-w-[30rem] grid-cols-2 gap-x-8 sm:gap-x-16 lg:mt-12">
-            {a.milestones.map((m) => (
-              <div key={m.year} className="flex flex-col border-t border-line pt-5">
-                <dt className="order-2 mt-1 font-semibold text-navy">{m.text}</dt>
-                <dd className="text-5xl font-semibold leading-[1.1] text-blue lg:text-[4rem]">{m.year}</dd>
-              </div>
-            ))}
-          </dl>
           {action && <div className="mt-8 lg:mt-10">{action}</div>}
         </div>
         <ImageContainer image={images.vials} alt={a.imageAlt} className="aspect-[4/3] w-full rounded-media object-[40%_50%] md:col-span-5" />

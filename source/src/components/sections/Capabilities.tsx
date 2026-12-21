@@ -4,7 +4,7 @@ import { SectionContainer } from "@/components/ui/SectionContainer";
 import { capabilityIds } from "@/data/capabilities";
 import { useLanguage } from "@/hooks/useLanguage";
 
-/** Numbered index of the five capabilities; each title opens its detail on the capabilities page. */
+/** Numbered overview of the five capabilities: title and a short phrase; each title opens its detail on the capabilities page. */
 export function Capabilities() {
   const { t, to } = useLanguage();
   const c = t.capabilities;
@@ -33,10 +33,7 @@ export function Capabilities() {
                   {item.title}
                 </Link>
               </h3>
-              <div className="sm:col-start-2">
-                <p>{item.text}</p>
-                {item.note && <p className="mt-2 text-[0.9375rem] font-semibold leading-[1.6] text-navy">{item.note}</p>}
-              </div>
+              <p className="sm:col-start-2">{item.text}</p>
             </li>
           ))}
         </ol>
