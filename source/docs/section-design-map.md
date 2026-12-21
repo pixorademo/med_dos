@@ -1,6 +1,6 @@
 # Section design map
 
-**Status:** proposal for approval (Phase 2). This is an implementation guide for Phase 3.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). This is the implementation guide for Phase 3.
 
 - The content stays exactly as it is in `src/translations/ar.ts` and `en.ts`. Nothing here adds or rewrites copy.
 - Values (colours, sizes, radii) refer to [design-system.md](design-system.md). The reasons are in [design-direction.md](design-direction.md). "Ref" points to [benchmark-report.md](benchmark-report.md).

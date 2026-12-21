@@ -1,6 +1,6 @@
 # Design direction
 
-**Status:** proposal for approval (Phase 2). Nothing here is implemented yet.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). Not yet implemented; Phase 3 applies it.
 Exact values are in [design-system.md](design-system.md). How each section applies them is in [section-design-map.md](section-design-map.md). The evidence is in [benchmark-report.md](benchmark-report.md).
 
 ## The direction: "Structured confidence"
@@ -111,5 +111,5 @@ Motion is limited to state feedback: colour changes on hover and focus (150 ms),
 | Teal | Large invitation bands, underlines | Connectors and markers, plus the closing band only |
 | Process | Present, styled like ordinary cards | The main visual of the model and partnership pages |
 | Home Capabilities | A two-column text list | A numbered 01–05 index (the published site's pattern), linking to each capability |
-| Typography | Alexandria headings + IBM Plex Sans Arabic body | IBM Plex Sans Arabic for both languages, with weight and size giving the hierarchy (to be approved) |
+| Typography | Alexandria headings + IBM Plex Sans Arabic body | IBM Plex Sans Arabic for both languages, with weight and size giving the hierarchy (approved) |
 | Motion | Minimal | Stays minimal; no reveals |

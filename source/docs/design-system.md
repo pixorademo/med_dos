@@ -1,6 +1,6 @@
 # Design system
 
-**Status:** proposal for approval (Phase 2). Ready to implement in Phase 3. The code still uses `src/styles/tokens.css` as it stands.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). Ready to implement in Phase 3. Until then the code still uses `src/styles/tokens.css` as it stands.
 
 - Token names follow the existing Tailwind v4 `@theme` names in `tokens.css`. Where a token is new or changes, the **Change** column says so.
 - All contrast ratios were calculated with the WCAG 2.x formula from the hex values below.
@@ -78,7 +78,7 @@ On a typical page, about 70% is white or tint, 20% is navy (bands, header text, 
 ### 2.1 Fonts: recommendation
 
 **IBM Plex Sans Arabic** for Arabic and English, in weights **400** and **600**.
-This needs approval: it replaces Alexandria in the source and differs from the published Almarai + Inter. See [section 10](#10-open-decisions).
+Approved on 21 December 2026. It replaces Alexandria in the source and differs from the published Almarai + Inter. See [section 10](#10-decisions).
 
 | Criterion | IBM Plex Sans Arabic (recommended) | Almarai + Inter (published) | Alexandria + IBM Plex Sans Arabic (source) |
 |---|---|---|---|
@@ -392,7 +392,7 @@ The changes needed in `src/styles/tokens.css` when this system is approved:
 --color-muted: #5c7290;      /* was #667d99 */
 --radius-field: 8px;         /* was 10px */
 --radius-panel: 1.5rem;      /* was 2rem, and 3rem at lg in InvitationPanel */
---font-display: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; /* if the font is approved */
+--font-display: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; /* approved */
 /* remove */
 --color-surface;             /* unused */
 ```
@@ -406,9 +406,13 @@ The changes needed in `src/styles/tokens.css` when this system is approved:
 - Do a manual keyboard pass: skip link, nav, drawer, form, focus visible throughout.
 - Compare Arabic and English screenshots at 390 / 768 / 1024 / 1440.
 
-## 10. Open decisions
+## 10. Decisions
 
-1. **Font:** IBM Plex Sans Arabic only (recommended), or the published Almarai + Inter, or keep Alexandria for headings.
-2. **New colour tokens:** `teal-text #00796C`, `muted #5C7290` (replacing `#667D99` for text), `navy-hover`, `navy-deep`, `teal-hover`, `teal-tint`, and the status colours.
-3. **The signature capsule image:** keep one per page, or drop it entirely.
-4. **Imagery:** keep the current 3D renders until real photography is supplied, or use the published site's photos.
+All approved as proposed on 21 December 2026:
+
+1. **Font:** IBM Plex Sans Arabic only, for Arabic and English, weights 400 and 600. Alexandria is dropped.
+2. **New colour tokens:** `teal-text #00796C`, `muted #5C7290` (replacing `#667D99` for text; `#667D99` stays as `field` for borders), `navy-hover`, `navy-deep`, `teal-hover`, `teal-tint`, and the status colours.
+3. **The signature capsule image:** kept, at most one per page (the hero or page-header image).
+4. **Imagery:** keep the current unbranded 3D renders until the client supplies real photography of the same subjects.
+
+Still open: a correct Kerry Pharma address, or extra references (optional).
