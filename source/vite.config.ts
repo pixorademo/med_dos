@@ -10,14 +10,21 @@ import { fileURLToPath } from "node:url";
  */
 function contentSecurityPolicy(contactEndpoint: string | undefined): Plugin {
   let connect = "'self'";
-  if (contactEndpoint && !contactEndpoint.startsWith("/")) {
-    let origin: string;
-    try {
-      origin = new URL(contactEndpoint).origin;
-    } catch {
-      throw new Error(`VITE_CONTACT_ENDPOINT must be a full https:// URL or a path starting with "/": ${contactEndpoint}`);
+  if (contactEndpoint) {
+    const invalid = () =>
+      new Error(`VITE_CONTACT_ENDPOINT must be a full https:// URL or a same-origin path starting with a single "/": ${contactEndpoint}`);
+    // "//host" and "/\host" start with "/" but browsers read them as another host, not a path.
+    const sameOriginPath = /^\/(?![/\\])/.test(contactEndpoint);
+    if (!sameOriginPath) {
+      let url: URL;
+      try {
+        url = new URL(contactEndpoint);
+      } catch {
+        throw invalid();
+      }
+      if (url.protocol !== "https:") throw invalid();
+      connect += ` ${url.origin}`;
     }
-    connect += ` ${origin}`;
   }
   const policy = `default-src 'self'; connect-src ${connect}; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'`;
   return {
