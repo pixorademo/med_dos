@@ -152,7 +152,19 @@ folder redirects, 404.html with status 404). Not tested: Safari and Firefox, rea
 
 ## 8. Decisions needed
 
-1. **Brand colours:** which navy and teal are approved: the published site's (`#082d5b`, `#00a896`) or the source's (`#01204e`, `#018f94`)?
+1. **Brand colours: decided 2026-12-21. The published site's palette is approved** (navy `#082d5b`, teal `#00a896`).
+   Not applied yet: changing `src/styles/tokens.css` is a visual change for the redesign phase. Applying it is
+   more than a token swap, because the approved teal is lighter (contrast ratios calculated from the colour values):
+
+   | Pairing | Source colours | Approved colours | WCAG AA needs |
+   |---|---|---|---|
+   | White text on teal (`InvitationPanel`: home partnerships, partnership inquiry, 3 closing bands) | 3.92:1 | 2.98:1 | 4.5:1, or 3:1 for large text |
+   | Teal text on white (milestone years in `CompanyOverview`) | 3.92:1 | 2.98:1 | 3:1 (large text) |
+   | Teal focus outline on white (`styles/index.css`) | 3.92:1 | 2.98:1 | 3:1 (non-text) |
+   | Navy text on teal (the published site's pattern) | 4.07:1 | 4.58:1 | 4.5:1 |
+
+   So the redesign should put navy, not white, on teal, and keep teal off white for text and focus outlines.
+   The published palette also has a blue (`#087c9b`) and different tint and ink values (`#f4f6f8`, `#39577c`).
 2. **Published-only features to carry into the redesign:** Almarai and Inter fonts, the SVG logo, Lucide icons,
    entrance motion, responsive hero images, inner-page photographs, and the numbered Capabilities list. Each is
    missing from the source and has to be rebuilt deliberately, not copied from the minified bundle.
@@ -165,5 +177,5 @@ folder redirects, 404.html with status 404). Not tested: Safari and Firefox, rea
 
 Use `source/` as the authoritative development codebase. It is the only version that can be built, type-checked,
 tested and changed safely, and its text, headings, routes and SEO metadata match the published site exactly.
-Treat the published root as a frozen reference for the newer visual design, not as code to edit. Settle the
-decisions in section 8, above all the brand colours, before the redesign starts.
+Treat the published root as a frozen reference for the newer visual design, not as code to edit. The brand
+colours are settled (section 8, item 1); settle the remaining decisions before the redesign starts.
