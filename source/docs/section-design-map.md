@@ -57,7 +57,7 @@ Page order, from `src/pages/`:
 - **Hierarchy:** H1 "نربط الأسواق العالمية بالسوق السعودي" (hero scale: AR 50 / EN 56) → lead (20 px, white/85) → buttons.
 - **Visual:**
   - Navy background, no gradient.
-  - The image takes the page's **one signature capsule crop** (4:5 on desktop). It is a contained image beside the text, replacing the full-bleed masked background (the direction allows no gradients or overlays).
+  - The image takes the **signature capsule crop: the only one on the whole website** (4:5 on desktop). It is a contained image beside the text, replacing the full-bleed masked background (the direction allows no gradients or overlays).
   - Primary button: white with navy text. Secondary: white outline.
 - **Imagery:** unbranded product and packaging (the current render qualifies). No people, no DNA.
 - **CTAs:**
@@ -80,7 +80,7 @@ Page order, from `src/pages/`:
 - **Hierarchy:** H2 → paragraph (lead size) → figures (2020, 2024 at 64 px in `blue`, labels below) → text link.
 - **Visual:**
   - White background.
-  - The image is a **4:3 rectangle with a 16 px radius**. The capsule crop is used by the hero on this page.
+  - The image is a **4:3 rectangle with a 16 px radius** (now a capsule). The capsule crop is reserved for the home hero.
 - **Imagery:** vials or cartons, unbranded (current render).
 - **CTA:** a standalone text link (teal underline) to the About page.
 - **Mobile:** the image goes under the text at 4:3. The figures stay in one row (both fit at 48 px).
@@ -177,12 +177,12 @@ Page order, from `src/pages/`:
 
 - **Page header** (shared by all inner pages; see also section 12):
   - navy band, H1 and lead at the start, optional image at the end;
-  - inner H1 scale; the image uses the **signature capsule crop** at 2:1 on desktop and 3:2 on mobile;
-  - the About header currently has no image, which is fine: then the capsule is used nowhere on this page.
+  - inner H1 scale; the image is a **rectangle with a 16 px radius**, 2:1 on desktop and 3:2 on mobile (now a capsule; no inner page uses the capsule crop);
+  - the About header has no image (current), which stays.
 - **Company overview (detailed):**
   - split 7 + 5;
   - H2 "Our background and areas of business", the milestones, then "Areas of business" as a divided list;
-  - image at 4:3, 16 px radius.
+  - image at 4:3, 16 px radius (now a capsule).
 - **Mission and vision:**
   - now: two columns on tint, each an H2 and the statement in navy at 20 px;
   - recommended: keep the two columns and the H2 level; place each in a white card (6 + 6, 12 px radius, `line` border) so the two statements read as a pair.
@@ -210,7 +210,7 @@ Page order, from `src/pages/`:
   - White background.
   - The index highlights the capability in view with a 3 px `blue` start border.
   - No cards.
-- **Imagery:** the page header image (capsule crop). None inside the sections.
+- **Imagery:** the page header image (rectangular, 16 px radius). None inside the sections.
 - **CTA:** the closing band "Your product in the Saudi market" → partnership form.
 - **Mobile:**
   - The index becomes a horizontal, scrollable list of anchor links under the page header (not sticky).
@@ -248,7 +248,7 @@ This is the manufacturer page: Med Dose's equivalent of Kohl & Frisch's "Manufac
 
 - **Page header:**
   - navy band, H1 "Strategic partnerships", lead and the **white primary button** "Contact us about a partnership" (current, `onDark`);
-  - image in the capsule crop.
+  - image as a rectangle with a 16 px radius (now a capsule).
 - **Approach:** split 5 + 7: the H2 at the start, the approach text at lead size at the end.
 - **Scope of collaboration** (now in the same section as the approach, before the roles; keep that order):
   - two cards (6 + 6): registered medicines; eligible unregistered products;
@@ -307,7 +307,7 @@ This is the manufacturer page: Med Dose's equivalent of Kohl & Frisch's "Manufac
 ## Consistency checklist
 
 - **Teal band:** at most one per page (home: Partnerships, just before Contact; inner pages: the closing band or the inquiry band, last before the footer; none on Contact).
-- **Capsule crop:** at most one per page (the hero or page-header image).
+- **Capsule crop:** exactly one on the whole site, the home hero image. Every other image is rectangular with a 16 px radius. Pills only for buttons and the language switch.
 - **Numbers:** "01"–"05" (capabilities), "01"–"04" (partnership path), the years 2020 and 2024. Nothing else.
 - **CTAs:**
   - only two actions exist sitewide: *explore* (capabilities, details pages) and *contact about a partnership / send inquiry*;

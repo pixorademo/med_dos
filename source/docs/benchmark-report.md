@@ -227,7 +227,7 @@ A pharmaceutical marketing and distribution company in Dubai. Of the four, its b
 | Contact | Generic form | Pharmacy form | Topic chips → fields | Keep topic-first, with pre-selection from CTAs |
 | Body text contrast | Black, fine | **3.75:1, fails** | 6.63:1, good | Ink `#39577C` (7.42:1) |
 | Accent under white text | Blue, fine | **Teal 2.76:1, fails** | **Gradient about 2.7:1, fails** | Teal never under white text. Navy on teal (4.58:1) |
-| Radii | 4 px | Pills | 28 px everywhere | Small radii; pill only for buttons and one signature image |
+| Radii | 4 px | Pills | 28 px everywhere | Small radii; pills only for buttons and the language switch; one capsule image on the whole site (home hero) |
 | Arabic | Exists, **broken (404 RTL CSS)** | n/a | Missing | Arabic-first, both languages tested equally |
 | Motion | Slider | Video | Scroll reveal that can hide content | No content hidden by animation |
 

@@ -75,12 +75,13 @@ On a typical page, about 70% is white or tint, 20% is navy (bands, header text, 
 
 ## 2. Typography
 
-### 2.1 Fonts: recommendation
+### 2.1 Font (approved)
 
-**IBM Plex Sans Arabic** for Arabic and English, in weights **400** and **600**.
-Approved on 21 December 2026. It replaces Alexandria in the source and differs from the published Almarai + Inter. See [section 10](#10-decisions).
+**IBM Plex Sans Arabic** for both Arabic and English, in weights **400** and **600** only. Approved by the client on 21 December 2026. It replaces Alexandria in the source and differs from the published Almarai + Inter.
 
-| Criterion | IBM Plex Sans Arabic (recommended) | Almarai + Inter (published) | Alexandria + IBM Plex Sans Arabic (source) |
+The comparison below is the basis for that decision.
+
+| Criterion | IBM Plex Sans Arabic (approved) | Almarai + Inter (published) | Alexandria + IBM Plex Sans Arabic (source) |
 |---|---|---|---|
 | Arabic readability at 15–17 px | Good: open counters, generous spacing, made for screens | Good at body sizes; rounder, softer tone | Body is fine (Plex). Alexandria headings are geometric and display-like |
 | English readability | Has its own Latin set from the Plex family (subset already in the npm package) | Inter is excellent | Alexandria Latin is a display face |
@@ -93,13 +94,17 @@ Approved on 21 December 2026. It replaces Alexandria in the source and differs f
 **Result:**
 - Plex alone is a little heavier for Arabic than Almarai, but it removes Alexandria (about 60 KB) and needs no new dependency (`@fontsource/ibm-plex-sans-arabic` is already installed).
 - Hierarchy comes from size, weight (600 vs 400) and colour (navy headings, ink body), not from a second typeface.
-- Before Phase 3 sign-off, the Latin glyphs in English pages should be checked against Plex Sans, by eye, at the sizes below.
+- During Phase 3, check the Latin glyphs on English pages by eye at the sizes below.
 
-**Loading:**
-- Self-hosted woff2 with `font-display: swap`.
-- Preload only the Arabic 600 file on Arabic pages and the Latin 600 file on English pages (the hero heading).
-- The other files load through `unicode-range`.
-- Fallback stack: `"IBM Plex Sans Arabic", Tahoma, Arial, sans-serif`.
+**Loading (both scripts):**
+- Self-hosted woff2 from `@fontsource/ibm-plex-sans-arabic`, with `font-display: swap`. Four files, all already imported in `src/styles/index.css`:
+  - `arabic-400` and `arabic-600`: Arabic text;
+  - `latin-400` and `latin-600`: English text, **and** the Latin words, digits and punctuation inside Arabic pages (NUPCO, SFDA, 3PL, 2020, email addresses).
+- Each file declares its `unicode-range`, so a page downloads only the scripts it actually contains: Arabic pages load the Arabic and Latin files; English pages load only the Latin files.
+- Both `--font-display` and `--font-sans` point to the same family. The Alexandria import and the `@fontsource-variable/alexandria` dependency are removed in Phase 3.
+- Not loaded: the `latin-ext` and `cyrillic-ext` subsets (no approved content needs them) and weights other than 400 and 600.
+- Preload the 600 file of the page's main script for the hero heading: `arabic-600` on Arabic pages, `latin-600` on English pages.
+- Fallback stack: `"IBM Plex Sans Arabic", Tahoma, Arial, sans-serif`. Tahoma covers both scripts while the font loads.
 
 ### 2.2 Type scale
 
@@ -167,7 +172,7 @@ The values are what to implement: px at the 16 px root. Arabic sizes are one ste
 | `radius-card` | 12 px | **New** | Cards, flow nodes, tables in a frame |
 | `radius-media` | 16 px | **New** | Content images |
 | `radius-panel` | 24 px | from 32 px (48 px at lg) | The closing invitation band only |
-| `radius-pill` | 999 px | — | Buttons, the language switch, **one** signature capsule image per page |
+| `radius-pill` | 999 px | — | Buttons and the language switch. Also the home hero image: the **only** capsule-cropped image on the site |
 
 Sections and full-width bands are square.
 
@@ -214,8 +219,8 @@ Don't use `transition-all`. A transition on `color` changes the outline colour t
 
 | Context | Aspect ratio | Crop |
 |---|---|---|
-| Home hero | 4:5 desktop, 3:2 mobile | Signature capsule allowed |
-| Page header | 2:1 desktop, 3:2 mobile | Signature capsule allowed (if the hero isn't used) |
+| Home hero | 4:5 desktop, 3:2 mobile | Signature capsule: the only capsule crop on the site |
+| Page header (inner pages) | 2:1 desktop, 3:2 mobile | Rectangular, `radius-media` (16 px) |
 | Content (split) | 4:3 | `radius-media` |
 | Wide band | 21:9 | Square |
 | Social preview | 1200 × 630 | Square |
@@ -299,7 +304,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
   - `danger` border;
   - the message below, in 15 px `danger` text, linked with `aria-describedby`;
   - after a submit, focus moves to the first invalid field (current behaviour).
-- **Topic selector** (inquiry topic): a native select today. It may become a radio group of pills in Phase 3; the selected pill uses `teal-tint` with a navy border.
+- **Topic selector** (inquiry topic): a native select today. It may become a radio group in Phase 3: rectangular options with `radius-field`; the selected option uses `teal-tint` with a navy border.
 - **Status message:** `success`, `warning` or `danger` text on its `-bg`, with a 4 px start border in the same colour and `role="status"`.
 - **Direction:** the email field is always LTR; its alignment follows the page language (current behaviour).
 
@@ -406,13 +411,15 @@ The changes needed in `src/styles/tokens.css` when this system is approved:
 - Do a manual keyboard pass: skip link, nav, drawer, form, focus visible throughout.
 - Compare Arabic and English screenshots at 390 / 768 / 1024 / 1440.
 
-## 10. Decisions
+## 10. Approved decisions
 
-All approved as proposed on 21 December 2026:
+Approved by the client on 21 December 2026. None of these is open.
 
-1. **Font:** IBM Plex Sans Arabic only, for Arabic and English, weights 400 and 600. Alexandria is dropped.
-2. **New colour tokens:** `teal-text #00796C`, `muted #5C7290` (replacing `#667D99` for text; `#667D99` stays as `field` for borders), `navy-hover`, `navy-deep`, `teal-hover`, `teal-tint`, and the status colours.
-3. **The signature capsule image:** kept, at most one per page (the hero or page-header image).
-4. **Imagery:** keep the current unbranded 3D renders until the client supplies real photography of the same subjects.
+1. **Font:** IBM Plex Sans Arabic for Arabic and English, weights 400 and 600 (section 2.1). Alexandria is dropped.
+2. **Colour tokens:** brand navy `#082D5B` and teal `#00A896`, with the extended palette in section 1.2: `teal-text #00796C`, `muted #5C7290` (`#667D99` stays as `field` for borders), `navy-hover`, `navy-deep`, `teal-hover`, `teal-tint`, and the status colours.
+3. **Capsule shape:** the home hero image is the only capsule-cropped image on the whole site. All other images are rectangular with `radius-media` (16 px). Pills are used only for buttons and the language switch. The capsule is never a background, floating element, card shape or repeated motif.
+4. **Imagery:** the existing unbranded 3D renders in `src/assets/images/` are kept. No stock photography and no new AI-generated imagery. The files change only to fix a specific technical issue.
 
-Still open: a correct Kerry Pharma address, or extra references (optional).
+## 11. Open decisions
+
+None in the design system. The only open item is in the benchmark: a correct Kerry Pharma address, or extra references (optional; see [benchmark-report.md](benchmark-report.md#6-open-questions)).

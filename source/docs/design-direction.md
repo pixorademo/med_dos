@@ -35,12 +35,14 @@ The logo is two capsules joining: a navy one and a teal one. The design uses the
 
 *Applied:* in the operating-flow diagram, the arrows between the manufacturer, Med Dose and the government healthcare sector are teal. The boxes are white and navy.
 
-### 3. One signature shape, used sparingly
+### 3. One signature shape, used once
 
-The capsule from the logo is the only expressive shape.
+The capsule from the logo is the only expressive shape, and the site uses it as an image crop **once**.
 
-- **Buttons** are pill-shaped. That is the small, frequent echo.
-- **One image per page** may be cropped as a capsule: the main image of the hero or page header. Everywhere else, images and cards use small, quiet radii.
+- **The home hero image is the only capsule-cropped image on the whole website.**
+- Every other image, on the home page and on every inner page, uses a conventional rectangular crop with a restrained radius (16 px).
+- **Pill shapes** stay only where already defined: buttons and the language switch.
+- The capsule is never used as a decorative background, floating element, card shape or repeated motif.
 - No floating shapes, blobs, DNA or molecules.
 
 This reverses the source's current overuse of large radii (32–48 px panels, several oval images), which the brief asks to avoid.
@@ -76,26 +78,23 @@ Motion is limited to state feedback: colour changes on hover and focus (150 ms),
 
 ## Imagery direction
 
-**Subject:**
-- unbranded pharmaceutical products and packaging: cartons, vials, blister packs;
-- pharmaceutical logistics: palletised cartons, racking, cold-chain packaging;
-- regulatory and commercial work: documents, review and coordination, shown through hands and objects rather than staged portraits.
+**Approved: the site keeps its existing unbranded 3D pharmaceutical product renders** (`src/assets/images/`, wired through `src/data/images.ts`).
 
-**Treatment:**
-- natural or soft studio light, with a cool white balance that sits well next to navy;
-- shallow depth of field;
-- one clear subject per frame, with the background free of clutter;
-- navy and teal appear naturally (packaging, caps) and are never added as tinted overlays.
+- They show unbranded capsule blister packs, vials, cartons, capsules, and cartons on pallets and racking, in the brand navy and teal. They match the business (supply and distribution) without suggesting a pharmacy, a manufacturer or a hospital.
+- They are not replaced with stock photography, and no new AI-generated imagery is introduced.
+- The asset files are preserved as they are. They change only if a specific technical issue is found (for example file size or format), and then only in a technical way that keeps the same image.
 
-**Avoid:**
+**How they're used:**
+- navy and teal come from the renders themselves; no tinted overlays or gradients are added on top;
+- one image per section at most, with clear space around it.
+
+**Never add:**
 - doctors with stethoscopes, lab coats in labs, DNA helixes, molecules, hexagon icons, glowing networks;
 - pharmacy counters and shelves, which suggest retail;
 - recognisable brands or labels;
-- any people presented as staff, unless they are real Med Dose staff.
+- people presented as staff.
 
-**Until approved photography exists:** keep the existing unbranded 3D renders (`src/assets/images/`). They meet the subject rules. They should be replaced with real photography of the same subjects when the client supplies it.
-
-**Crops:** see the aspect-ratio rules in the design system. The hero or page-header image may take the capsule crop; content images use 4:3 or 3:2 with a 16 px radius.
+**Crops:** see the aspect-ratio rules in the design system. Only the home hero image takes the capsule crop. Every other image is rectangular (4:3, 3:2 or 2:1) with a 16 px radius.
 
 ## What the site must never look like
 
@@ -107,7 +106,7 @@ Motion is limited to state feedback: colour changes on hover and focus (150 ms),
 
 | Area | Now (source) | Direction |
 |---|---|---|
-| Large shapes | 32–48 px rounded panels, several capsule-cropped images | One capsule image per page; panels 24 px; cards 12 px |
+| Large shapes | 32–48 px rounded panels, several capsule-cropped images | One capsule image on the whole site (home hero); every other image rectangular with a 16 px radius; panels 24 px; cards 12 px |
 | Teal | Large invitation bands, underlines | Connectors and markers, plus the closing band only |
 | Process | Present, styled like ordinary cards | The main visual of the model and partnership pages |
 | Home Capabilities | A two-column text list | A numbered 01–05 index (the published site's pattern), linking to each capability |
