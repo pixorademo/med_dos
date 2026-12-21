@@ -28,7 +28,7 @@ export function CompanyOverview({ detailed = false, action }: { detailed?: boole
             </ul>
             {action && <div className="mt-7">{action}</div>}
           </div>
-          <ImageContainer image={images.vials} alt={a.imageAlt} className="aspect-[2/1] w-full rounded-pill object-[40%_50%] lg:aspect-[1/2]" />
+          <ImageContainer image={images.vials} alt={a.imageAlt} className="aspect-[2/1] w-full rounded-media object-[40%_50%] lg:aspect-[1/2]" />
         </div>
       </SectionContainer>
     );
