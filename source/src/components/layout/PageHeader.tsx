@@ -20,7 +20,7 @@ export function PageHeader({ title, text, action, image, imageAlt = "" }: PageHe
           {text && <p className="mt-5 max-w-prose text-lg text-white/85">{text}</p>}
           {action && <div className="mt-8">{action}</div>}
         </div>
-        {image && <ImageContainer image={image} alt={imageAlt} priority className="aspect-[2/1] w-full rounded-pill" />}
+        {image && <ImageContainer image={image} alt={imageAlt} priority className="aspect-[2/1] w-full rounded-media" />}
       </div>
     </section>
   );
