@@ -28,8 +28,10 @@ Node 22.9 or newer.
   (`https://pixorademo.github.io/med_dos/`); leave empty on a domain of its own.
 - `SITE_URL`: the public address without a trailing slash, e.g. `https://pixorademo.github.io/med_dos`.
   Adds canonical links, hreflang pairs, the link-preview image, `sitemap.xml` and the organization's URL.
-- `VITE_CONTACT_ENDPOINT`: a URL that accepts a JSON POST with `topic`, `name`, `company`, `email`,
-  `message` and `lang`. Until it is set, the form validates but tells visitors that nothing was sent.
+- `VITE_CONTACT_ENDPOINT`: a full `https://` URL, or a path on the same site starting with `/`, that accepts
+  a JSON POST with `topic`, `name`, `company`, `email`, `message` and `lang`. Until it is set, the form validates
+  but tells visitors that nothing was sent. The build adds its origin to the Content Security Policy; a service
+  on another domain must also allow the site's origin (CORS).
 
 ## Publishing to GitHub Pages
 ```
@@ -40,7 +42,7 @@ Then replace the published files at the repository root with the contents of `di
 
 ## Structure
 - `index.html`: the page template. The build adds each page's title, description, social tags and content.
-- `public/`: copied as-is: favicons and the link-preview image (`branding/`), `site.webmanifest`,
+- `public/`: copied as-is: favicons and the link-preview image (`branding/`, plus `favicon.ico`), `site.webmanifest`,
   and host settings (`.nojekyll` for GitHub Pages; `_headers` for Netlify or Cloudflare Pages;
   `.htaccess` for Apache). GitHub Pages ignores `_headers` and `.htaccess`.
 - `src/translations/{ar,en}.ts`: all copy. `ar.ts` defines the shape; the build fails if `en.ts` does not match.
@@ -56,7 +58,8 @@ Then replace the published files at the repository root with the contents of `di
 - Arabic is at the root (`/about/`), English under `/en/` (`/en/about/`). Build links with `to("about")`
   from `useLanguage()`. Paths end in `/`, because each page is a folder; hosts redirect the form without it.
 - Use logical utilities (`ms-*`, `pe-*`, `start-*`) so layouts flip with direction.
-- No inline `style` attributes: the page's Content Security Policy blocks them. Use classes.
+- No inline `style` attributes: the built pages' Content Security Policy blocks them. Use classes.
+  The policy is added at build time in `vite.config.ts`, not in `index.html`, so `npm run dev` can work.
 - Teal on white is 3.9:1. Use it for shapes and large type, not small text.
 - Company facts come only from the company profile. Do not add contact details, licenses or partner names
   until the company supplies them.

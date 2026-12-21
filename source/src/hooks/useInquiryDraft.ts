@@ -12,21 +12,33 @@ export interface Inquiry {
 }
 
 const KEY = "med-dose-inquiry";
+/** The navigation whose preselected topic was last applied. */
+const TOPIC_FROM = "med-dose-inquiry-topic-from";
 const empty: Inquiry = { topic: "partnership", name: "", company: "", email: "", message: "" };
 
 /** Form values that survive a language switch, a page change or a reload in the same tab. */
 export function useInquiryDraft() {
-  const { state } = useLocation();
+  const { state, key } = useLocation();
   const [draft, setDraft] = useState<Inquiry>(empty);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let saved: Partial<Inquiry> = {};
-    try { saved = JSON.parse(sessionStorage.getItem(KEY) ?? "{}"); } catch { /* storage unavailable */ }
-    const topic = (state as { topic?: Topic } | null)?.topic;
+    let topicFrom: string | null = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(KEY) ?? "{}");
+      topicFrom = sessionStorage.getItem(TOPIC_FROM);
+    } catch { /* storage unavailable */ }
+    // A link can preselect a topic. Apply it once per click: the browser keeps it across a reload,
+    // and it must not then replace a topic the visitor has changed since.
+    const linked = (state as { topic?: Topic } | null)?.topic;
+    const topic = linked && topicFrom !== key ? linked : undefined;
+    if (topic) {
+      try { sessionStorage.setItem(TOPIC_FROM, key); } catch { /* storage unavailable */ }
+    }
     setDraft({ ...empty, ...saved, ...(topic ? { topic } : {}) });
     setReady(true);
-  }, [state]);
+  }, [state, key]);
 
   useEffect(() => {
     if (!ready) return;
