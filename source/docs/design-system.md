@@ -219,7 +219,7 @@ Don't use `transition-all`. A transition on `color` changes the outline colour t
 
 | Context | Aspect ratio | Crop |
 |---|---|---|
-| Home hero | 4:5 desktop, 3:2 mobile | Signature capsule: the only capsule crop on the site |
+| Home hero | 4:5 at every width | Signature capsule: the only capsule crop on the site. Kept at 4:5 on phones (centred, max 272 px wide) because the products sit in the render's right half; a 3:2 capsule left a third of it empty and clipped the products. |
 | Page header (inner pages) | 2:1 desktop, 3:2 mobile | Rectangular, `radius-media` (16 px) |
 | Content (split) | 4:3 | `radius-media` |
 | Wide band | 21:9 | Square |

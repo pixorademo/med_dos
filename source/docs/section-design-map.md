@@ -53,11 +53,11 @@ Page order, from `src/pages/`:
 - **Layout:**
   - Split 6 + 6 on desktop: text at the start, image at the end.
   - The block is at least 640 px high on desktop, with the text vertically centred.
-  - Mobile stacks text, then buttons, then the image (3:2).
+  - Mobile stacks text, then buttons, then the image (4:5 capsule, centred, max 272 px wide).
 - **Hierarchy:** H1 "نربط الأسواق العالمية بالسوق السعودي" (hero scale: AR 50 / EN 56) → lead (20 px, white/85) → buttons.
 - **Visual:**
   - Navy background, no gradient.
-  - The image takes the **signature capsule crop: the only one on the whole website** (4:5 on desktop). It is the existing 3D render, shown as a contained image beside the text. No gradients, image overlays or full-bleed masked backgrounds.
+  - The image takes the **signature capsule crop: the only one on the whole website** (4:5 at every width). It is the existing 3D render, shown as a contained image beside the text. No gradients, image overlays or full-bleed masked backgrounds.
   - Primary button: white with navy text. Secondary: white outline.
 - **Imagery:** unbranded product and packaging (the current render qualifies). No people, no DNA.
 - **CTAs:**

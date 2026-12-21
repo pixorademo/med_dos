@@ -10,14 +10,14 @@ interface ButtonStyle {
 }
 
 const base =
-  "inline-flex min-h-13 items-center justify-center rounded-pill border-2 px-7 py-2.5 text-center font-semibold leading-snug transition-colors disabled:opacity-60";
+  "inline-flex min-h-13 items-center justify-center rounded-pill border-2 px-7 py-2.5 text-center font-semibold leading-snug transition-[background-color,border-color,color] duration-150 disabled:opacity-60";
 const onLight: Record<Variant, string> = {
   primary: "border-navy bg-navy text-white hover:bg-white hover:text-navy",
   secondary: "border-navy text-navy hover:bg-navy hover:text-white",
 };
 const onNavy: Record<Variant, string> = {
-  primary: "border-white bg-white text-navy hover:bg-transparent hover:text-white",
-  secondary: "border-white/60 text-white hover:border-white hover:bg-white hover:text-navy",
+  primary: "border-white bg-white text-navy hover:border-teal-tint hover:bg-teal-tint active:border-tint active:bg-tint",
+  secondary: "border-white/60 text-white hover:border-white hover:bg-white/10",
 };
 const look = ({ variant = "primary", onDark }: ButtonStyle, extra = "") => `${base} ${(onDark ? onNavy : onLight)[variant]} ${extra}`;
 

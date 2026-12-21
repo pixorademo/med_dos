@@ -15,7 +15,7 @@ export function LanguageSwitcher() {
       lang={other}
       hrefLang={other}
       title={t.language.label}
-      className="inline-flex min-h-11 items-center rounded-pill border border-line px-5 text-[0.9375rem] font-semibold text-navy transition-colors hover:border-navy"
+      className="inline-flex min-h-11 items-center whitespace-nowrap rounded-pill border border-line px-5 text-[0.9375rem] font-semibold text-navy transition-[border-color] duration-150 hover:border-navy"
     >
       {t.language.other}
     </Link>
