@@ -25,31 +25,29 @@ export function Contact({ page = false }: { page?: boolean }) {
     );
   }
 
+  // Contact page: inquiry topics and the company in 5 columns at the start, the form card in 7 at the end.
+  // The form comes first in the source, so phones reach it before the supporting details.
   return (
     <SectionContainer id="contact" tone="tint" labelledBy="contact-title">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:grid-rows-[auto_1fr] lg:gap-x-20">
-        <div>
-          <h2 id="contact-title">{page ? c.formTitle : c.title}</h2>
-          <p className="mt-5 text-lg">{page ? c.guidance : c.text}</p>
+      <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
+          <h2 id="contact-title">{c.formTitle}</h2>
+          <p className="mt-4 max-w-prose text-lg">{c.guidance}</p>
+          <div className="mt-8"><ContactForm variant="card" /></div>
         </div>
-        {/* On phones the form comes before the supporting details. */}
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1"><ContactForm /></div>
-        <div>
-          {page && (
-            <>
-              <h3>{c.categoriesTitle}</h3>
-              <ul className="mt-3 divide-y divide-navy/25 border-y border-navy/25">
-                {c.categories.map((item) => (
-                  <li key={item.title} className="py-4">
-                    <p className="font-semibold text-navy">{item.title}</p>
-                    <p>{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <address className={`not-italic ${page ? "mt-8" : ""}`}>
-            <p className="font-display text-lg font-semibold text-navy">{t.brand.full}</p>
+        <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pe-12">
+          <h2 id="topics-title">{c.categoriesTitle}</h2>
+          <p className="mt-4 max-w-[28rem] text-lg">{c.text}</p>
+          <ul aria-labelledby="topics-title" className="mt-8 border-t border-line">
+            {c.categories.map((item) => (
+              <li key={item.title} className="border-b border-line py-5">
+                <h3 className="text-lg">{item.title}</h3>
+                <p className="mt-1">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <address className="mt-10 not-italic">
+            <p className="text-lg font-semibold text-navy">{t.brand.full}</p>
             <p>{t.brand.country}</p>
           </address>
         </div>
