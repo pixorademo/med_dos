@@ -6,6 +6,25 @@ import { ContactForm } from "./ContactForm";
 export function Contact({ page = false }: { page?: boolean }) {
   const { t } = useLanguage();
   const c = t.contact;
+  if (!page) {
+    // Homepage: introduction and address in 5 columns, the form card in 7.
+    return (
+      <SectionContainer id="contact" tone="tint" labelledBy="contact-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5 lg:pe-12">
+            <h2 id="contact-title">{c.title}</h2>
+            <p className="mt-5 max-w-[28rem] text-lg lg:text-xl lg:leading-[1.7]">{c.text}</p>
+            <address className="mt-8 max-w-[28rem] border-t border-line pt-6 not-italic lg:mt-10">
+              <p className="text-lg font-semibold text-navy">{t.brand.full}</p>
+              <p>{t.brand.country}</p>
+            </address>
+          </div>
+          <div className="lg:col-span-7"><ContactForm variant="card" /></div>
+        </div>
+      </SectionContainer>
+    );
+  }
+
   return (
     <SectionContainer id="contact" tone="tint" labelledBy="contact-title">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:grid-rows-[auto_1fr] lg:gap-x-20">
