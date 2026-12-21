@@ -1,6 +1,6 @@
 # Design system
 
-**Status:** approved as proposed on 21 December 2026 (Phase 2). Ready to implement in Phase 3. Until then the code still uses `src/styles/tokens.css` as it stands.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. In `src/styles/tokens.css` that means: the added colour and radius tokens, IBM Plex Sans Arabic for both scripts (Alexandria removed), and `--color-surface` removed. Not yet implemented: the three token changes listed in section 8 under `/* change */` for `muted`, `radius-field` and `radius-panel`, and the components of the other sections (cards, forms, panels, page headers and the rest), which still use their earlier styles. The specifications below are unchanged.
 
 - Token names follow the existing Tailwind v4 `@theme` names in `tokens.css`. Where a token is new or changes, the **Change** column says so.
 - All contrast ratios were calculated with the WCAG 2.x formula from the hex values below.
@@ -271,7 +271,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
   - full-width panel under the header;
   - 18 px links, 56 px rows separated by `line`;
   - closes on Esc and returns focus to the menu button (current behaviour);
-  - Phase 3 adds: close on navigation, and keep focus inside the drawer while it's open.
+  - closes on navigation and keeps focus inside the drawer while it's open (implemented in Phase 3).
 
 ### 5.4 Cards
 
@@ -377,7 +377,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
 
 ## 8. Token map for Phase 3
 
-This system is approved. Phase 3 implements it with these changes to `src/styles/tokens.css`:
+This system is approved. These are its changes to `src/styles/tokens.css`. Phase 3 implemented the `/* add */` and `/* remove */` lines and the font. The three `/* change */` lines for `muted`, `radius-field` and `radius-panel`, and the `FormFields.tsx` border switch, are not implemented yet: they only affect sections outside Phase 3.
 
 ```css
 /* add */

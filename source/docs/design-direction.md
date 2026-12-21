@@ -1,6 +1,6 @@
 # Design direction
 
-**Status:** approved as proposed on 21 December 2026 (Phase 2). Not yet implemented; Phase 3 applies it.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. The other sections are not implemented yet.
 Exact values are in [design-system.md](design-system.md). How each section applies them is in [section-design-map.md](section-design-map.md). The evidence is in [benchmark-report.md](benchmark-report.md).
 
 ## The direction: "Structured confidence"

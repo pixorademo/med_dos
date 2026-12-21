@@ -1,10 +1,10 @@
 # Section design map
 
-**Status:** approved as proposed on 21 December 2026 (Phase 2). This is the implementation guide for Phase 3.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). This is the implementation guide. Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. The other sections are not implemented yet.
 
 - The content stays exactly as it is in `src/translations/ar.ts` and `en.ts`. Nothing here adds or rewrites copy.
 - Values (colours, sizes, radii) refer to [design-system.md](design-system.md). The reasons are in [design-direction.md](design-direction.md). "Ref" points to [benchmark-report.md](benchmark-report.md).
-- "Now" describes the source as built on 21 December 2026.
+- "Now" describes the source as built on 21 December 2026, before Phase 3.
 
 Page order, from `src/pages/`:
 
@@ -40,7 +40,7 @@ Page order, from `src/pages/`:
 - **Mobile:**
   - A 44 px menu button at the end, next to the language pill.
   - The drawer has 56 px rows and 18 px links.
-  - Esc closes it (current). Phase 3 adds closing on navigation and keeping focus inside while open.
+  - Esc closes it (current). Closing on navigation and keeping focus inside while open were added in Phase 3.
 - **Ref:** Kohl & Frisch (short, audience-led labels). Avoid YIACO's 12 px uppercase grey links.
 
 ## 2. Home hero

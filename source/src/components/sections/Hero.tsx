@@ -27,7 +27,7 @@ export function Hero() {
       <div
         className={`${container} grid items-center gap-10 pb-12 pt-16 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-20 lg:min-h-[40rem] lg:pb-24 lg:pt-28`}
       >
-        <div className="max-w-[38rem] md:col-span-7">
+        <div className="max-w-[38rem] md:col-span-6">
           <h1 id="hero-title" className={`text-white ${titleSize[lang]}`}>{t.hero.title}</h1>
           <p className={`mt-6 max-w-[32rem] text-white/85 ${leadSize[lang]}`}>{t.hero.text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-10">
@@ -43,7 +43,7 @@ export function Hero() {
           image={images.hero}
           alt={t.hero.imageAlt}
           priority
-          className="aspect-[4/5] w-full max-w-[17rem] justify-self-center rounded-pill bg-navy-deep object-[90%_50%] md:col-span-5 md:max-w-none md:justify-self-end lg:max-w-[24rem] xl:max-w-[27rem]"
+          className="aspect-[4/5] w-full max-w-[17rem] justify-self-center rounded-pill bg-navy-deep object-[90%_50%] md:col-span-6 md:max-w-none md:justify-self-end lg:max-w-[24rem] xl:max-w-[27rem]"
         />
       </div>
     </section>
