@@ -5,7 +5,7 @@ type Variant = "primary" | "secondary";
 
 interface ButtonStyle {
   variant?: Variant;
-  /** Set on navy or teal backgrounds. */
+  /** Set on navy backgrounds. Teal backgrounds use the default (navy) buttons. */
   onDark?: boolean;
 }
 

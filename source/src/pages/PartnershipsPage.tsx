@@ -11,7 +11,7 @@ export default function PartnershipsPage() {
   const p = t.partnerships;
   return (
     <>
-      <PageHeader title={p.pageTitle} text={p.pageText} image={images.packs} imageAlt={p.imageAlt} action={<PartnershipButton className="" />} />
+      <PageHeader title={p.pageTitle} text={p.pageText} image={images.packs} imageAlt={p.imageAlt} action={<PartnershipButton className="" onDark />} />
       <SectionContainer labelledBy="approach-title">
         <div className="grid gap-x-20 gap-y-5 lg:grid-cols-[1fr_1.7fr]">
           <h2 id="approach-title">{p.approachTitle}</h2>

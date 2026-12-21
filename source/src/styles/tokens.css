@@ -1,20 +1,22 @@
 /*
- * Design tokens. Navy, teal and the neutrals are the values recorded in the supplied project;
- * check them against the guidelines file when it is available. Fonts, radii, shadows and
- * spacing are working choices, because no approved values were supplied for them.
- * Teal on white is 3.9:1, so it is for shapes and large type only;
- * small text uses navy, ink or muted.
+ * Design tokens. The colours are the published site's palette, approved as the brand colours
+ * on 2026-12-21. Fonts, radii, shadows and spacing are working choices, because no approved
+ * values were supplied for them.
+ * Teal is 2.98:1 on white and with white, so it is for decoration only: never text on white,
+ * white text on teal, or focus outlines on light backgrounds. Text on teal is navy (4.58:1).
+ * Coloured text on white uses blue (4.81:1); small text uses navy or ink.
  */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-navy: #01204e;
-  --color-teal: #018f94;
+  --color-navy: #082d5b;
+  --color-teal: #00a896;
+  --color-blue: #087c9b;
   --color-surface: #f7f9fa;
-  --color-tint: #eef3f6;
-  --color-line: #d6dee6;
-  --color-muted: #667789;
-  --color-ink: #35485b;
+  --color-tint: #f4f6f8;
+  --color-line: #d3d9e1;
+  --color-muted: #667d99;
+  --color-ink: #39577c;
   --color-danger: #b42318;
 
   --font-display: "Alexandria Variable", "IBM Plex Sans Arabic", Tahoma, sans-serif;
@@ -28,8 +30,8 @@
   --radius-panel: 2rem;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgb(1 32 78 / 0.06), 0 8px 24px rgb(1 32 78 / 0.06);
-  --shadow-raised: 0 24px 40px rgb(1 32 78 / 0.18);
+  --shadow-card: 0 1px 2px rgb(8 45 91 / 0.06), 0 8px 24px rgb(8 45 91 / 0.06);
+  --shadow-raised: 0 24px 40px rgb(8 45 91 / 0.18);
 
   --container-page: 77rem;
   --container-prose: 38rem;

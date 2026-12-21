@@ -2,13 +2,13 @@ import { ButtonLink } from "@/components/ui/Button";
 import { useLanguage } from "@/hooks/useLanguage";
 import { InvitationPanel } from "./InvitationPanel";
 
-const onTeal = "shrink-0 hover:border-navy hover:bg-navy";
+const onTeal = "shrink-0";
 
 /** Opens the contact form with the partnership topic already chosen. */
-export function PartnershipButton({ className = onTeal }: { className?: string }) {
+export function PartnershipButton({ className = onTeal, onDark = false }: { className?: string; onDark?: boolean }) {
   const { t, to } = useLanguage();
   return (
-    <ButtonLink to={to("contact", "inquiry-form")} state={{ topic: "partnership" }} onDark className={className}>
+    <ButtonLink to={to("contact", "inquiry-form")} state={{ topic: "partnership" }} onDark={onDark} className={className}>
       {t.partnerships.cta}
     </ButtonLink>
   );
@@ -57,7 +57,7 @@ export function ClosingInvitation({ from }: { from: "about" | "capabilities" | "
       id="next"
       title={copy.title}
       text={copy.text}
-      action={from === "about" ? <ButtonLink to={to("partnerships")} onDark className={onTeal}>{p.more}</ButtonLink> : <PartnershipButton />}
+      action={from === "about" ? <ButtonLink to={to("partnerships")} className={onTeal}>{p.more}</ButtonLink> : <PartnershipButton />}
     />
   );
 }

@@ -18,7 +18,7 @@ export function CompanyOverview({ detailed = false, action }: { detailed?: boole
             {a.milestones.map((m) => (
               <div key={m.year} className="flex flex-col">
                 <dt className="order-2 font-semibold text-navy">{m.text}</dt>
-                <dd className="font-display text-5xl font-semibold leading-tight text-teal lg:text-6xl lg:leading-tight">{m.year}</dd>
+                <dd className="font-display text-5xl font-semibold leading-tight text-blue lg:text-6xl lg:leading-tight">{m.year}</dd>
               </div>
             ))}
           </dl>

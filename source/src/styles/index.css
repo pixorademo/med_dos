@@ -18,7 +18,7 @@
   [dir="rtl"] h2 { @apply leading-[1.45] md:text-[2.125rem] lg:text-[2.375rem]; }
   [dir="rtl"] h3 { @apply leading-[1.55]; }
   p { @apply text-pretty; }
-  :focus-visible { @apply outline-3 outline-offset-3 outline-teal; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-navy; }
   .on-navy :focus-visible { @apply outline-white; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

@@ -153,8 +153,8 @@ folder redirects, 404.html with status 404). Not tested: Safari and Firefox, rea
 ## 8. Decisions needed
 
 1. **Brand colours: decided 2026-12-21. The published site's palette is approved** (navy `#082d5b`, teal `#00a896`).
-   Not applied yet: changing `src/styles/tokens.css` is a visual change for the redesign phase. Applying it is
-   more than a token swap, because the approved teal is lighter (contrast ratios calculated from the colour values):
+   **Applied 2026-12-21** in `src/styles/tokens.css`. It was more than a token swap, because the approved teal is
+   lighter (contrast ratios calculated from the colour values):
 
    | Pairing | Source colours | Approved colours | WCAG AA needs |
    |---|---|---|---|
@@ -163,8 +163,17 @@ folder redirects, 404.html with status 404). Not tested: Safari and Firefox, rea
    | Teal focus outline on white (`styles/index.css`) | 3.92:1 | 2.98:1 | 3:1 (non-text) |
    | Navy text on teal (the published site's pattern) | 4.07:1 | 4.58:1 | 4.5:1 |
 
-   So the redesign should put navy, not white, on teal, and keep teal off white for text and focus outlines.
-   The published palette also has a blue (`#087c9b`) and different tint and ink values (`#f4f6f8`, `#39577c`).
+   What was changed to keep contrast passing:
+   - Teal panels (`InvitationPanel`): navy heading and text; the buttons on teal are the navy buttons.
+     The partnerships page header (navy) keeps the white button.
+   - Milestone years: blue `#087c9b` (4.81:1 on white).
+   - Focus outline: navy (white on navy backgrounds, as before).
+   - Current-page marker in the navigation: blue instead of teal.
+   - Tokens also taken from the published site: blue `#087c9b`, tint `#f4f6f8`, line `#d3d9e1`,
+     muted `#667d99`, ink `#39577c`; shadows use the new navy. `surface` is unused and unchanged.
+   - Teal stays as decoration: link underlines, the operating-flow arrows, the success-message border.
+   Checked: typecheck and build pass; axe-core (contrast included) reports no violations on all 12 pages
+   at mobile, tablet and desktop widths.
 2. **Published-only features to carry into the redesign:** Almarai and Inter fonts, the SVG logo, Lucide icons,
    entrance motion, responsive hero images, inner-page photographs, and the numbered Capabilities list. Each is
    missing from the source and has to be rebuilt deliberately, not copied from the minified bundle.
