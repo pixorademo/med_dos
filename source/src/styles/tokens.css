@@ -1,0 +1,63 @@
+/*
+ * Design tokens. The colours are the published site's palette, approved as the brand colours
+ * on 2026-12-21. The extended palette, font, radii and spacing follow the approved design system
+ * (docs/design-system.md).
+ * Teal is 2.98:1 on white and with white, so it is for decoration only: never text on white,
+ * white text on teal, or focus outlines on light backgrounds. Text on teal is navy (4.58:1).
+ * Coloured text on white uses blue (4.81:1); small text uses navy or ink.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #082d5b;
+  --color-navy-hover: #0e3f7a;
+  --color-navy-deep: #061f40;
+  --color-teal: #00a896;
+  --color-teal-hover: #00bfa9;
+  --color-teal-text: #00796c;
+  --color-teal-tint: #e6f6f3;
+  --color-blue: #087c9b;
+  --color-tint: #f4f6f8;
+  --color-line: #d3d9e1;
+  --color-muted: #5c7290;
+  --color-ink: #39577c;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-field: #667d99;
+  --color-success: #18794e;
+  --color-success-bg: #e8f5ee;
+  --color-warning: #8a5300;
+  --color-warning-bg: #fdf3e1;
+  --color-disabled: #7a8aa0;
+  --color-disabled-bg: #eef1f4;
+
+  /* One approved family for Arabic and English (weights 400 and 600). */
+  --font-display: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+
+  --radius-field: 10px;
+  --radius-panel: 2rem;
+  --radius-card: 12px;
+  --radius-media: 16px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(8 45 91 / 0.06), 0 8px 24px rgb(8 45 91 / 0.06);
+  --shadow-raised: 0 24px 40px rgb(8 45 91 / 0.18);
+
+  --container-page: 77rem;
+  --container-prose: 38rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --spacing-section: 4.5rem;
+  --spacing-section-lg: 7.5rem;
+  /* 64px on phones and tablets, 76px from 1024px (set in index.css). */
+  --spacing-header: 4rem;
+}
