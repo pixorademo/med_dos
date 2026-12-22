@@ -5,3 +5,5 @@ a.group.inline-flex.items-center.gap-2.font-semibold:has(>span.underline-offset-
 a.group.inline-flex.items-center.gap-2.font-semibold.text-navy:has(>span.underline-offset-8):hover{background-color:#082d5b;color:#fff}
 a.group.inline-flex.items-center.gap-2.font-semibold.text-white:has(>span.underline-offset-8){border-color:rgba(255,255,255,.6)}
 a.group.inline-flex.items-center.gap-2.font-semibold.text-white:has(>span.underline-offset-8):hover{border-color:#fff;background-color:rgba(255,255,255,.1)}
+/* Homepage hero from 1024px: a heading size and top padding that keep the longer hero heading clear of the logo badge; the hero grows taller when its content needs it. */
+@media (min-width:64rem){section[aria-labelledby="hero-title"]>div.max-w-page{height:auto;min-height:min(clamp(38rem,calc(100svh - var(--spacing-header)),60rem),62vw);padding-top:8.5rem}#hero-title{font-size:clamp(2.125rem,3.4vw,3rem)}}
