@@ -28,7 +28,7 @@ export const en: DeepString<typeof ar> = {
   },
   hero: {
     title: "Facilitating access to global pharmaceutical products across Saudi Arabia’s healthcare sector.",
-    text: "We coordinate pharmaceutical supply and distribution, supporting international manufacturers with regulatory pathways and market opportunities in Saudi Arabia.",
+    text: "We coordinate the supply and distribution of pharmaceutical products.",
     primaryCta: "Explore our capabilities",
     secondaryCta: "Partner with us",
     imageAlt: "Unbranded capsule blister packs, vials and cartons in navy and teal",
