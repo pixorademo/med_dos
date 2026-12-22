@@ -25,7 +25,7 @@ export function OperatingFlow() {
   const { t, lang } = useLanguage();
   const m = t.model;
 
-  const partner = "rounded-card border border-line bg-white p-6 sm:p-8 lg:p-7 xl:p-8";
+  const partner = "rounded-card border border-line bg-white p-6 sm:p-8 lg:p-6 xl:p-8";
   return (
     <ol aria-label={m.flowLabel} className="grid lg:grid-cols-[1fr_auto_1.35fr_auto_1fr] lg:items-center">
       <li className={partner}>
@@ -36,7 +36,7 @@ export function OperatingFlow() {
       <li className="rounded-card bg-navy p-3 text-white sm:p-4">
         <div className="px-3 pb-6 pt-3 sm:px-4 lg:px-5 lg:pt-5 xl:px-7 xl:pt-7">
           <h3 className="text-2xl text-white lg:text-[1.75rem]">{m.company.title}</h3>
-          <p className="mt-3 text-lg text-white/85">{m.company.text}</p>
+          <p className="mt-3 text-white/85">{m.company.text}</p>
         </div>
         <div className="rounded-[0.5rem] bg-white px-5 py-5 text-ink xl:px-6">
           <h3 className="text-base text-navy">{m.logistics.title}</h3>

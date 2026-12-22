@@ -30,7 +30,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-[0.9375rem] leading-[1.6] sm:flex-row sm:justify-between sm:gap-8 lg:mt-16">
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-[0.9375rem] leading-[1.6] rtl:leading-[1.75] sm:flex-row sm:justify-between sm:gap-8 lg:mt-16">
           <p>{t.footer.rights}</p>
           <p>{t.brand.country}</p>
         </div>

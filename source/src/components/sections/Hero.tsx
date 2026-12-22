@@ -9,10 +9,6 @@ const titleSize = {
   ar: "text-[2rem] leading-[1.45] sm:text-[2.5625rem] sm:leading-[1.42] lg:text-[3.125rem] lg:leading-[1.4]",
   en: "text-[2.125rem] leading-[1.15] sm:text-[2.8125rem] sm:leading-[1.12] lg:text-[3.5rem] lg:leading-[1.1]",
 };
-const leadSize = {
-  ar: "text-lg leading-[1.8] lg:text-xl",
-  en: "text-lg leading-[1.6] lg:text-xl",
-};
 
 /**
  * Home first screen: navy band with the message and both calls to action at the inline start, and the
@@ -25,12 +21,12 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="on-navy bg-navy">
       <div
-        className={`${container} grid items-center gap-10 pb-12 pt-16 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-20 lg:min-h-[40rem] lg:pb-24 lg:pt-28`}
+        className={`${container} grid items-center gap-12 pb-12 pt-16 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-20 lg:min-h-[40rem] lg:pb-24 lg:pt-28`}
       >
         <div className="max-w-[38rem] md:col-span-6">
           <h1 id="hero-title" className={`text-white ${titleSize[lang]}`}>{t.hero.title}</h1>
-          <p className={`mt-6 max-w-[32rem] text-white/85 ${leadSize[lang]}`}>{t.hero.text}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-10">
+          <p className="lead mt-6 max-w-[32rem] text-white/85">{t.hero.text}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink to={to("home", "capabilities")} variant="primary" onDark className="w-full whitespace-nowrap sm:w-auto">
               {t.hero.primaryCta}
             </ButtonLink>

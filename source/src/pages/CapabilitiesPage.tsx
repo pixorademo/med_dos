@@ -61,17 +61,17 @@ export default function CapabilitiesPage() {
                 key={capabilityIds[i]}
                 id={capabilityIds[i]}
                 aria-labelledby={`${capabilityIds[i]}-title`}
-                className="border-t border-line pt-10 pb-14 first:border-t-0 first:pt-0 last:pb-0 lg:pt-14 lg:pb-16"
+                className="border-t border-line py-12 first:border-t-0 first:pt-0 last:pb-0 lg:py-16"
               >
                 <span aria-hidden="true" className="block text-[1.375rem] font-semibold leading-[1.35] text-teal-text">{number(i)}</span>
                 <h2 id={`${capabilityIds[i]}-title`} className="mt-3 lg:text-[2rem]">{item.title}</h2>
-                <p className="mt-5 max-w-prose text-lg leading-[1.75]">{item.detail}</p>
+                <p className="lead mt-4 max-w-prose lg:mt-6">{item.detail}</p>
                 <ul className="mt-8 grid max-w-prose border-t border-line sm:grid-cols-2 sm:gap-x-8">
                   {item.activities.map((p) => (
-                    <li key={p} className="border-b border-line py-3.5 font-semibold leading-normal text-navy">{p}</li>
+                    <li key={p} className="border-b border-line py-3 font-semibold leading-normal text-navy">{p}</li>
                   ))}
                 </ul>
-                {item.note && <p className="mt-8 max-w-prose border-s-4 border-line ps-4 text-[0.9375rem] leading-[1.6]">{item.note}</p>}
+                {item.note && <p className="mt-8 max-w-prose border-s-4 border-line ps-4 text-[0.9375rem] leading-[1.6] rtl:leading-[1.75]">{item.note}</p>}
               </section>
             ))}
           </div>

@@ -18,9 +18,9 @@ const describe = (id: string, error?: string) => ({
 function Field({ id, label, error, children }: FieldBase & { children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block font-semibold text-navy">{label}</label>
+      <label htmlFor={id} className="mb-2 block text-[0.9375rem] font-semibold leading-[1.4] text-navy rtl:leading-[1.5]">{label}</label>
       {children}
-      {error && <p id={`${id}-error`} className="mt-1.5 text-[0.9375rem] text-danger">{error}</p>}
+      {error && <p id={`${id}-error`} className="mt-2 text-[0.9375rem] leading-[1.6] text-danger rtl:leading-[1.75]">{error}</p>}
     </div>
   );
 }

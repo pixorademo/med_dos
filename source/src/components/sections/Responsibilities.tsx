@@ -11,16 +11,16 @@ export function Responsibilities() {
   ];
   return (
     <SectionContainer tone="tint" labelledBy="duties-title">
-      <div className="grid gap-y-5 lg:grid-cols-12 lg:gap-x-8">
+      <div className="grid gap-y-4 lg:grid-cols-12 lg:gap-x-8">
         <h2 id="duties-title" className="lg:col-span-5 lg:pe-8">{m.dutiesTitle}</h2>
-        <p className="max-w-prose text-lg lg:col-span-7">{m.dutiesText}</p>
+        <p className="lead max-w-prose lg:col-span-7">{m.dutiesText}</p>
       </div>
-      <div className="mt-10 overflow-hidden rounded-card border border-line bg-white lg:mt-14">
+      <div className="mt-8 overflow-hidden rounded-card border border-line bg-white lg:mt-12">
         <table className="w-full border-collapse text-start">
           <thead className="bg-tint">
             <tr className="border-b border-line">
-              <th scope="col" className="px-4 py-3.5 text-start text-[0.9375rem] font-semibold leading-[1.4] text-navy sm:px-6 lg:px-8">{m.dutiesTask}</th>
-              <th scope="col" className="w-[42%] py-3.5 pe-4 text-start text-[0.9375rem] font-semibold leading-[1.4] text-navy sm:pe-6 lg:pe-8">{m.dutiesOwner}</th>
+              <th scope="col" className="px-4 py-3 text-start text-[0.9375rem] font-semibold leading-[1.4] text-navy sm:px-6 lg:px-8">{m.dutiesTask}</th>
+              <th scope="col" className="w-[42%] py-3 pe-4 text-start text-[0.9375rem] font-semibold leading-[1.4] text-navy sm:pe-6 lg:pe-8">{m.dutiesOwner}</th>
             </tr>
           </thead>
           <tbody>

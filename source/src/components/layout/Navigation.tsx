@@ -24,8 +24,8 @@ export function Navigation({ orientation = "row", onNavigate }: NavigationProps)
                 onClick={onNavigate}
                 className={
                   row
-                    ? `flex min-h-11 items-center whitespace-nowrap border-y-[3px] border-t-transparent font-semibold text-navy transition-[border-color] duration-150 hover:border-b-line ${isActive ? "border-b-blue hover:border-b-blue" : "border-b-transparent"}`
-                    : `flex min-h-14 items-center text-lg font-semibold text-navy ${isActive ? "underline decoration-blue decoration-[3px] underline-offset-8" : "hover:underline hover:decoration-line hover:decoration-[3px] hover:underline-offset-8"}`
+                    ? `flex min-h-11 items-center whitespace-nowrap border-y-[3px] border-t-transparent text-base font-semibold leading-[1.4] text-navy rtl:leading-[1.5] transition-[border-color] duration-150 hover:border-b-line ${isActive ? "border-b-blue hover:border-b-blue" : "border-b-transparent"}`
+                    : `flex min-h-14 items-center text-lg font-semibold leading-[1.4] text-navy rtl:leading-[1.5] ${isActive ? "underline decoration-blue decoration-[3px] underline-offset-8" : "hover:underline hover:decoration-line hover:decoration-[3px] hover:underline-offset-8"}`
                 }
               >
                 {t.nav[key]}
