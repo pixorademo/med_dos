@@ -1,6 +1,6 @@
 # Design system
 
-**Status:** approved as proposed on 21 December 2026 (Phase 2). Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. In `src/styles/tokens.css` that means: the added colour and radius tokens, IBM Plex Sans Arabic for both scripts (Alexandria removed), and `--color-surface` removed. Not yet implemented: the three token changes listed in section 8 under `/* change */` for `muted`, `radius-field` and `radius-panel`, and the components of the other sections (cards, forms, panels, page headers and the rest), which still use their earlier styles. The specifications below are unchanged.
+**Status:** approved as proposed on 21 December 2026 (Phase 2). Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. In `src/styles/tokens.css` that means: the added colour and radius tokens, IBM Plex Sans Arabic for both scripts (Alexandria removed), and `--color-surface` removed. Not yet implemented: the three token changes listed in section 8 under `/* change */` for `muted` and `radius-field`, and the components of the other sections (cards, forms, panels, page headers and the rest), which still use their earlier styles. The specifications below are unchanged.
 
 - Token names follow the existing Tailwind v4 `@theme` names in `tokens.css`. Where a token is new or changes, the **Change** column says so.
 - All contrast ratios were calculated with the WCAG 2.x formula from the hex values below.
@@ -377,7 +377,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
 
 ## 8. Token map for Phase 3
 
-This system is approved. These are its changes to `src/styles/tokens.css`. Phase 3 implemented the `/* add */` and `/* remove */` lines and the font. The three `/* change */` lines for `muted`, `radius-field` and `radius-panel`, and the `FormFields.tsx` border switch, are not implemented yet: they only affect sections outside Phase 3.
+This system is approved. These are its changes to `src/styles/tokens.css`. Phase 3 implemented the `/* add */` and `/* remove */` lines and the font. The `/* change */` lines for `muted` and `radius-field`, and the `FormFields.tsx` border switch, are not implemented yet: they only affect sections outside Phase 3. The `radius-panel` change was implemented on 22 December 2026 (24 px at every width; the white card inside the closing band follows the panel's curve: 16 px on phones, 12 px from 1024 px).
 
 ```css
 /* add */

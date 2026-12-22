@@ -24,7 +24,7 @@ export function Partnerships() {
   const p = t.partnerships;
   return (
     <SectionContainer id="partnerships" labelledBy="partnerships-title">
-      <div className="grid gap-8 rounded-[1.5rem] bg-teal p-5 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:p-16">
+      <div className="grid gap-8 rounded-panel bg-teal p-5 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:p-16">
         <div className="lg:pe-8">
           <h2 id="partnerships-title">{p.title}</h2>
           <p className="lead mt-4 max-w-[36rem] text-navy lg:mt-6">{p.text}</p>

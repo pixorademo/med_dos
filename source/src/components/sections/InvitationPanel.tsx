@@ -14,7 +14,7 @@ interface InvitationPanelProps {
 export function InvitationPanel({ id, title, text, action, children }: InvitationPanelProps) {
   return (
     <SectionContainer id={id} labelledBy={`${id}-title`}>
-      <div className={`grid gap-2 rounded-panel bg-teal p-2 lg:rounded-[3rem] lg:p-3 ${children ? "lg:grid-cols-2" : ""}`}>
+      <div className={`grid gap-2 rounded-panel bg-teal p-2 lg:p-3 ${children ? "lg:grid-cols-2" : ""}`}>
         <div className={`flex flex-col items-start gap-8 px-5 py-9 lg:p-12 ${children ? "justify-between" : "lg:flex-row lg:items-center lg:justify-between"}`}>
           <div>
             <h2 id={`${id}-title`}>{title}</h2>
@@ -22,7 +22,7 @@ export function InvitationPanel({ id, title, text, action, children }: Invitatio
           </div>
           {action}
         </div>
-        {children && <div className="rounded-[1.625rem] bg-white p-6 lg:rounded-[2.375rem] lg:p-12">{children}</div>}
+        {children && <div className="rounded-[1rem] bg-white p-6 lg:rounded-card lg:p-12">{children}</div>}
       </div>
     </SectionContainer>
   );
