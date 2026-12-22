@@ -34,12 +34,7 @@ export function ButtonLink({ variant, onDark, className, ...rest }: LinkProps & 
   return <Link className={look({ variant, onDark }, className)} {...rest} />;
 }
 
-/** Quiet in-text link with the brand teal as its underline. */
-export function TextLink({ className = "", ...rest }: LinkProps) {
-  return (
-    <Link
-      className={`inline-flex min-h-11 items-center font-semibold text-navy underline decoration-teal decoration-2 underline-offset-8 hover:decoration-4 ${className}`}
-      {...rest}
-    />
-  );
+/** A secondary call to action: the outline pill (navy border and text), for light backgrounds. */
+export function TextLink(props: LinkProps) {
+  return <ButtonLink variant="secondary" {...props} />;
 }

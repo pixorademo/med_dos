@@ -76,12 +76,12 @@ Page order, from `src/pages/`:
 
 - **Role:** a concise introduction: who Med Dose is, established in 2020, pharmaceutical supply and distribution, focused on the institutional sector and government healthcare procurement. The milestones, areas of business, mission, vision and operations are on the About page.
 - **Layout:** split 7 (text) + 5 (image) from 768 px.
-- **Hierarchy:** H2 → one paragraph at lead size → text link.
+- **Hierarchy:** H2 → one paragraph at lead size → outline pill button.
 - **Visual:**
   - White background.
   - The image is a **4:3 rectangle with a 16 px radius**. The capsule crop is reserved for the home hero.
 - **Imagery:** the unbranded vials render (current).
-- **CTA:** a standalone text link (teal underline), "More about the company", to the About page.
+- **CTA:** an outline pill button (navy border and text), "More about the company", to the About page.
 - **Mobile:** the image goes under the text at 4:3.
 
 ## 4. Capabilities (home)
@@ -98,7 +98,7 @@ Page order, from `src/pages/`:
   - Tint background.
   - No cards. On hover the row title gets its teal underline and the row background becomes white.
 - **Imagery:** none. This is an index.
-- **CTAs:** each title links to its section, `capabilities/#id`, in the same order and with the same IDs. One closing text link, "Capability details".
+- **CTAs:** each title links to its section, `capabilities/#id`, in the same order and with the same IDs. One closing outline pill button, "Capability details".
 - **Mobile:** single column. The number sits above the title.
 - **Ref:** the published Med Dose home (01–05 numbering); Kohl & Frisch's checklist scannability.
 
@@ -108,10 +108,10 @@ Page order, from `src/pages/`:
 
 - **Role:** a short, factual summary of Med Dose's role: coordinating pharmaceutical supply between international manufacturers and the government healthcare sector, with warehousing outsourced to third-party logistics providers. The operating-flow diagram, the NUPCO business and the responsibilities table are on the Business model page; the homepage does not repeat the diagram.
 - **Layout:** split 5 + 7: the H2 at the start, the summary and link at the end.
-- **Hierarchy:** H2 → summary at lead size → text link "Business model details".
+- **Hierarchy:** H2 → summary at lead size → outline pill button "Business model details".
 - **Visual:** white background, between the tint Capabilities section and the navy Why Med Dose band.
 - **Imagery:** none.
-- **CTA:** a text link to the Business model page.
+- **CTA:** an outline pill button to the Business model page.
 - **Mobile:** single column.
 
 ## 6. Why Med Dose
