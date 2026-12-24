@@ -4,21 +4,24 @@ interface FieldBase {
   id: string;
   label: string;
   error?: string;
+  /** Advice shown between the label and the field, and read out with it. */
+  hint?: ReactNode;
 }
 
 const control =
   "min-h-13 w-full rounded-field border border-field bg-white px-4 py-2.5 text-base text-navy focus:border-navy focus:ring-1 focus:ring-navy aria-[invalid=true]:border-danger aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-danger";
 
-const describe = (id: string, error?: string) => ({
+const describe = (id: string, error?: string, hint?: ReactNode) => ({
   id,
   "aria-invalid": !!error,
-  "aria-describedby": error ? `${id}-error` : undefined,
+  "aria-describedby": [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined,
 });
 
-function Field({ id, label, error, children }: FieldBase & { children: ReactNode }) {
+function Field({ id, label, error, hint, children }: FieldBase & { children: ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-[0.9375rem] font-semibold leading-[1.4] text-navy rtl:leading-[1.5]">{label}</label>
+      {hint && <div id={`${id}-hint`} className="mb-3 rounded-field bg-tint px-4 py-3 text-[0.9375rem] leading-[1.6] text-ink rtl:leading-[1.75]">{hint}</div>}
       {children}
       {error && <p id={`${id}-error`} className="mt-2 text-[0.9375rem] leading-[1.6] text-danger rtl:leading-[1.75]">{error}</p>}
     </div>
@@ -34,10 +37,10 @@ export function TextField({ id, label, error, className = "", ...rest }: FieldBa
   );
 }
 
-export function TextAreaField({ id, label, error, ...rest }: FieldBase & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextAreaField({ id, label, error, hint, ...rest }: FieldBase & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
-    <Field id={id} label={label} error={error}>
-      <textarea rows={5} className={`${control} resize-y`} {...describe(id, error)} {...rest} />
+    <Field id={id} label={label} error={error} hint={hint}>
+      <textarea rows={5} className={`${control} resize-y`} {...describe(id, error, hint)} {...rest} />
     </Field>
   );
 }
@@ -46,14 +49,15 @@ interface RadioCardsProps {
   name: string;
   legend: string;
   value: string;
+  error?: string;
   options: readonly { value: string; label: string }[];
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
 /** One choice out of a few, all visible at once. The radios are native, so arrow keys and forced colours work as usual. */
-export function RadioCards({ name, legend, value, options, onChange }: RadioCardsProps) {
+export function RadioCards({ name, legend, value, error, options, onChange }: RadioCardsProps) {
   return (
-    <fieldset className="min-w-0">
+    <fieldset role="radiogroup" aria-required="true" aria-invalid={!!error} aria-describedby={error ? `inquiry-${name}-error` : undefined} className="min-w-0">
       <legend className="mb-2 text-[0.9375rem] font-semibold leading-[1.4] text-navy rtl:leading-[1.5]">{legend}</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         {options.map((o) => (
@@ -66,6 +70,7 @@ export function RadioCards({ name, legend, value, options, onChange }: RadioCard
           </label>
         ))}
       </div>
+      {error && <p id={`inquiry-${name}-error`} className="mt-2 text-[0.9375rem] leading-[1.6] text-danger rtl:leading-[1.75]">{error}</p>}
     </fieldset>
   );
 }

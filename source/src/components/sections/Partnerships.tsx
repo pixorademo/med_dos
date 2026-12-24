@@ -15,6 +15,16 @@ export function PartnershipButton({ className = onTeal, onDark = false }: { clas
   );
 }
 
+/** For government and institutional buyers: opens the contact form with their topic already chosen. */
+export function SupplyInquiryButton({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
+  const { t, to } = useLanguage();
+  return (
+    <ButtonLink variant="secondary" to={to("contact", "inquiry-form")} state={{ topic: "institutional" }} arrow onDark={onDark} className={className}>
+      {t.contact.supplyCta}
+    </ButtonLink>
+  );
+}
+
 /**
  * Homepage: a concise partnership invitation; the scope and the regulatory note are on the partnerships page.
  * Built here rather than with InvitationPanel, which the inner pages' closing bands keep using unchanged.

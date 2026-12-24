@@ -29,17 +29,16 @@ export function Contact({ page = false }: { page?: boolean }) {
   // Contact page: inquiry topics and the company in 5 columns at the start, the form card in 7 at the end.
   // The form comes first in the source, so phones reach it before the supporting details.
   return (
-    <SectionContainer id="contact" tone="tint" labelledBy="contact-title">
+    <SectionContainer id="contact" tone="tint" labelledBy="contact-title" className="pt-12! lg:pt-16!">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
           <h2 id="contact-title">{c.formTitle}</h2>
-          <p className="lead mt-4 max-w-prose lg:mt-6">{c.guidance}</p>
-          <div className="mt-8 lg:mt-12"><ContactForm /></div>
+          <p className="mt-3 max-w-prose">{c.guidance}</p>
+          <div className="mt-6 lg:mt-8"><ContactForm /></div>
         </div>
         <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pe-12">
           <h2 id="topics-title">{c.categoriesTitle}</h2>
-          <p className="lead mt-4 max-w-[28rem] lg:mt-6">{c.text}</p>
-          <ul aria-labelledby="topics-title" className="mt-8 border-t lg:mt-12 border-line">
+          <ul aria-labelledby="topics-title" className="mt-6 border-t border-line lg:mt-8">
             {c.categories.map((item) => (
               <li key={item.title} className="border-b border-line py-4">
                 <h3 className="text-lg">{item.title}</h3>

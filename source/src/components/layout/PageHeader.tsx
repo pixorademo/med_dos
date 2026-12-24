@@ -15,7 +15,7 @@ interface PageHeaderProps {
 export function PageHeader({ title, text, action, image, imageAlt = "" }: PageHeaderProps) {
   return (
     <section aria-labelledby="page-title" className="on-navy overflow-hidden bg-navy">
-      <div className={`${container} grid items-end gap-12 pb-12 pt-24 lg:pb-20 lg:pt-44 ${image ? "lg:grid-cols-2 lg:gap-16 lg:pt-32" : ""}`}>
+      <div className={`${container} grid items-end gap-12 pb-12 pt-16 lg:pt-32 ${image ? "lg:grid-cols-2 lg:gap-16 lg:pb-20" : "lg:pb-16"}`}>
         <div>
           <h1 id="page-title" className="text-white">{title}</h1>
           {text && <p className="lead mt-4 max-w-prose text-white/85 lg:mt-6">{text}</p>}

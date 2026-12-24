@@ -33,7 +33,7 @@ export function OperatingFlow() {
         <p className="mt-2">{m.source.text}</p>
       </li>
       <FlowArrow rtl={lang === "ar"} />
-      <li className="rounded-card bg-navy p-3 text-white sm:p-4">
+      <li className="on-navy rounded-card bg-navy p-3 text-white sm:p-4 print:border print:border-navy">
         <div className="px-3 pb-6 pt-3 sm:px-4 lg:px-5 lg:pt-5 xl:px-7 xl:pt-7">
           <h3 className="text-2xl text-white lg:text-[1.75rem]">{m.company.title}</h3>
           <p className="mt-3 text-white/85">{m.company.text}</p>

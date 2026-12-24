@@ -12,7 +12,7 @@ interface ButtonStyle {
 
 // Colour is not transitioned: the focus outline follows it and would flash the wrong colour (design-system.md 4.3).
 const base =
-  "inline-flex min-h-13 items-center justify-center gap-3 rounded-pill border-2 px-7 py-2.5 text-center text-base font-semibold leading-[1.3] rtl:leading-[1.4] transition-[background-color,border-color] duration-150 disabled:cursor-not-allowed disabled:border-disabled-bg disabled:bg-disabled-bg disabled:text-disabled";
+  "inline-flex min-h-13 items-center justify-center gap-3 rounded-pill border-2 px-7 py-2.5 text-center text-base font-semibold leading-[1.3] rtl:leading-[1.4] transition-[background-color,border-color] duration-150 disabled:cursor-not-allowed disabled:border-disabled-bg disabled:bg-disabled-bg disabled:text-disabled print:hidden";
 const onLight: Record<Variant, string> = {
   primary: "border-navy bg-navy text-white enabled-hover:border-navy-hover enabled-hover:bg-navy-hover enabled-active:border-navy-deep enabled-active:bg-navy-deep",
   secondary: "border-navy text-navy enabled-hover:bg-tint enabled-active:bg-teal-tint",

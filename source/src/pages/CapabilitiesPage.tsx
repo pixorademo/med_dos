@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ClosingInvitation } from "@/components/sections/Partnerships";
+import { ClosingInvitation, SupplyInquiryButton } from "@/components/sections/Partnerships";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { capabilityIds } from "@/data/capabilities";
 import { images } from "@/data/images";
@@ -72,6 +72,7 @@ export default function CapabilitiesPage() {
                   ))}
                 </ul>
                 {item.note && <p className="mt-8 max-w-prose border-s-4 border-line ps-4 text-[0.9375rem] leading-[1.6] rtl:leading-[1.75]">{item.note}</p>}
+                {capabilityIds[i] === "institutional" && <SupplyInquiryButton className="mt-8" />}
               </section>
             ))}
           </div>

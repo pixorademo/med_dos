@@ -26,7 +26,8 @@ Node 22.9 or newer.
 
 `npm run check` opens all 12 pages at 390, 768, 1024 and 1440 px and looks for errors, broken images, sideways
 scrolling, heading order, small touch targets and accessibility problems (axe, WCAG 2.2 AA). It then tests the links,
-the menu, the language switch and the inquiry form; it never sends an inquiry. It needs a Chromium: run
+the menu, the language switch, Back and Forward, keyboard focus, the not-found page, printing and the inquiry form
+(also on a slow connection and without JavaScript); it never sends an inquiry. It needs a Chromium: run
 `npx playwright install chromium` once, or set `CHROMIUM_PATH`.
 
 ## Settings (environment variables or `.env`; see `.env.example`)

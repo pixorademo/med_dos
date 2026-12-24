@@ -1,5 +1,6 @@
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { useLanguage } from "@/hooks/useLanguage";
+import { SupplyInquiryButton } from "./Partnerships";
 
 /** What the NUPCO business consists of, as documented in the company profile. */
 export function NupcoBusiness() {
@@ -15,6 +16,7 @@ export function NupcoBusiness() {
           <ul className="mt-8 max-w-prose border-t border-white/15">
             {m.nupcoWork.map((w) => <li key={w} className="border-b border-white/15 py-4 font-semibold leading-normal text-white">{w}</li>)}
           </ul>
+          <SupplyInquiryButton onDark className="mt-8" />
         </div>
       </div>
     </SectionContainer>

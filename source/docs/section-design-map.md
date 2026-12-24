@@ -259,12 +259,14 @@ This is the manufacturer page: Med Dose's equivalent of Kohl & Frisch's "Manufac
 
 - **Page header:** navy, H1 "Contact us" and lead. No image, so the page goes straight to the form.
 - **Layout:** split 5 + 7:
-  - at the start, "Inquiry topics" as three divided items (title + text) and the guidance note;
+  - at the start, "Inquiry topics" as three divided items (title + text), without a lead;
   - at the end, the form card ("Inquiry form").
 - **Visual:**
   - the form is a white card with a `line` border and a 12 px radius; fields per the design system (52 px, `field` border, 8 px radius); the status message uses the success, warning or danger styles;
   - the selected topic in the form matches the three topics listed (partnership, government or institutional, business) plus "Other topic".
 - **Contact details:** the content has no phone, email or address. Don't add any until the client supplies verified details (Med&'s placeholder phone number shows the risk).
+- **Topic:** nothing is preselected for a direct visitor, and a choice is required. Partnership buttons preselect the partnership topic; "Send a supply inquiry" (Capabilities 01 and the NUPCO band on the Business model page) preselects the government and institutional topic.
+- **Partnership topic:** the "What to include" list from the Partnerships page appears above the message field.
 - **CTA:** "Send inquiry".
 - **Mobile:** the form comes first and the topics follow (current, deliberate: the visitor reaches the form without scrolling past text). The form is full width.
 - **Ref:** Med& contact (topic first, details beside the form); YIACO (enquiry type).
@@ -297,5 +299,5 @@ This is the manufacturer page: Med Dose's equivalent of Kohl & Frisch's "Manufac
 - **Numbers:** "01"–"05" (capabilities), "01"–"04" (partnership path), the years 2020 and 2024. Nothing else.
 - **CTAs:**
   - only two actions exist sitewide: *explore* (capabilities, details pages) and *contact about a partnership / send inquiry* (the homepage's "Go to the inquiry form" leads to the form on the Contact page);
-  - every partnership CTA pre-selects the topic.
+  - every partnership CTA pre-selects the topic, and so does the supply inquiry CTA for government and institutional buyers.
 - **Both languages:** every section is checked in Arabic and English at 390 / 768 / 1024 / 1440 px.

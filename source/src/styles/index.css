@@ -37,6 +37,8 @@
   p { @apply text-pretty; }
   :focus-visible { @apply outline-3 outline-offset-3 outline-navy; }
   .on-navy :focus-visible { @apply outline-white; }
+  /* Sections that receive focus from a link: the place is clear without an outline around the whole block. */
+  [tabindex="-1"]:focus-visible { outline: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
