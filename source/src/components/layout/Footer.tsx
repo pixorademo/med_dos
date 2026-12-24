@@ -16,7 +16,7 @@ export function Footer() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
           <Logo className="self-start" />
           <nav aria-label={t.nav.footerLabel} className="lg:pt-12">
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-1 sm:flex sm:flex-wrap sm:gap-x-10 lg:justify-end lg:gap-x-6 xl:gap-x-10">
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-1 sm:flex sm:flex-wrap sm:gap-x-10 lg:grid lg:grid-cols-3 lg:gap-x-10 xl:flex xl:justify-end">
               {pageKeys.map((key) => (
                 <li key={key}>
                   <Link
