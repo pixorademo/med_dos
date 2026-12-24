@@ -1,6 +1,6 @@
 # Design system
 
-**Status:** approved as proposed on 21 December 2026 (Phase 2). Phase 3 (21 December 2026) implemented the header, navigation, home hero and footer, plus the global tokens and typography they need. In `src/styles/tokens.css` that means: the added colour and radius tokens, IBM Plex Sans Arabic for both scripts (Alexandria removed), and `--color-surface` removed. Not yet implemented: the `radius-field` token change listed in section 8 under `/* change */`, and the components of the other sections (cards, forms, panels, page headers and the rest), which still use their earlier styles. The specifications below are unchanged.
+**Status:** approved as proposed on 21 December 2026 (Phase 2) and implemented. The last open items (button hover, pressed and disabled states, button arrows, `radius-field`, field focus, the topic selector as radio cards, status message colours, the font preload and the 3:2 page header image on phones) were implemented on 24 December 2026. The specifications below are unchanged.
 
 - Token names follow the existing Tailwind v4 `@theme` names in `tokens.css`. Where a token is new or changes, the **Change** column says so.
 - All contrast ratios were calculated with the WCAG 2.x formula from the hex values below.
@@ -304,7 +304,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
   - `danger` border;
   - the message below, in 15 px `danger` text, linked with `aria-describedby`;
   - after a submit, focus moves to the first invalid field (current behaviour).
-- **Topic selector** (inquiry topic): a native select today. It may become a radio group in Phase 3: rectangular options with `radius-field`; the selected option uses `teal-tint` with a navy border.
+- **Topic selector** (inquiry topic): a group of native radios (since 24 December 2026): rectangular options with `radius-field`; the selected option uses `teal-tint` with a 2 px navy border.
 - **Status message:** `success`, `warning` or `danger` text on its `-bg`, with a 4 px start border in the same colour and `role="status"`.
 - **Direction:** the email field is always LTR; its alignment follows the page language (current behaviour).
 
@@ -377,7 +377,7 @@ Sizes are minimums; the touch target is at least 44 × 44 px everywhere.
 
 ## 8. Token map for Phase 3
 
-This system is approved. These are its changes to `src/styles/tokens.css`. Phase 3 implemented the `/* add */` and `/* remove */` lines and the font. The `muted` change and the `FormFields.tsx` border switch were implemented in Phase 11.1 (21 December 2026). The `radius-field` change is not implemented yet. The `radius-panel` change was implemented on 22 December 2026 (24 px at every width; the white card inside the closing band follows the panel's curve: 16 px on phones, 12 px from 1024 px).
+This system is approved. These are its changes to `src/styles/tokens.css`. Phase 3 implemented the `/* add */` and `/* remove */` lines and the font. The `muted` change and the `FormFields.tsx` border switch were implemented in Phase 11.1 (21 December 2026). The `radius-field` change was implemented on 24 December 2026. The `radius-panel` change was implemented on 22 December 2026 (24 px at every width; the white card inside the closing band follows the panel's curve: 16 px on phones, 12 px from 1024 px).
 
 ```css
 /* add */

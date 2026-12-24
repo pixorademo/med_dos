@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PrimaryButton } from "@/components/ui/Button";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/FormFields";
+import { RadioCards, TextAreaField, TextField } from "@/components/ui/FormFields";
 import { topics, useInquiryDraft, type Inquiry } from "@/hooks/useInquiryDraft";
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -9,6 +9,14 @@ type ErrorKey = "nameRequired" | "emailRequired" | "emailInvalid" | "messageRequ
 type Errors = Partial<Record<keyof Inquiry, ErrorKey>>;
 
 const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT;
+/** Give up on a silent server after this long, so the visitor is not left on "Sending…". */
+const TIMEOUT_MS = 20_000;
+
+const statusLook: Record<Exclude<Status, "idle" | "sending">, string> = {
+  sent: "border-success bg-success-bg text-success",
+  failed: "border-danger bg-danger-bg text-danger",
+  unavailable: "border-warning bg-warning-bg text-warning",
+};
 
 function validate(v: Inquiry): Errors {
   const errors: Errors = {};
@@ -58,26 +66,34 @@ export function ContactForm() {
     }
     if (!ENDPOINT) return setStatus("unavailable");
     setStatus("sending");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...draft, lang }),
+        signal: controller.signal,
       });
       if (!res.ok) throw new Error(String(res.status));
       clear();
       setStatus("sent");
     } catch {
       setStatus("failed");
+    } finally {
+      clearTimeout(timer);
     }
   }
 
-  const feedback = status === "idle" || status === "sending" ? null : f[status];
   return (
     <form id="inquiry-form" ref={form} onSubmit={onSubmit} noValidate className="grid gap-6 rounded-card border border-line bg-white p-5 sm:p-8 lg:p-10">
-      <SelectField {...bind("topic")}>
-        {topics.map((k) => <option key={k} value={k}>{f.topics[k]}</option>)}
-      </SelectField>
+      <RadioCards
+        name="topic"
+        legend={f.topic}
+        value={draft.topic}
+        options={topics.map((k) => ({ value: k, label: f.topics[k] }))}
+        onChange={bind("topic").onChange}
+      />
       <div className="grid items-start gap-6 sm:grid-cols-2">
         <TextField {...bind("name")} autoComplete="name" required />
         <TextField {...bind("company")} autoComplete="organization" />
@@ -88,11 +104,11 @@ export function ContactForm() {
         <PrimaryButton type="submit" disabled={status === "sending"} className="w-full sm:w-auto">
           {status === "sending" ? f.sending : f.submit}
         </PrimaryButton>
-      </div>
-      <div role="status">
-        {feedback && (
-          <p className={`rounded-field border-2 px-4 py-3 font-semibold text-navy ${status === "sent" ? "border-teal" : "border-danger"}`}>{feedback}</p>
-        )}
+        <div role="status">
+          {status !== "idle" && status !== "sending" && (
+            <p className={`mt-6 rounded-field border-s-4 px-4 py-3 font-semibold ${statusLook[status]}`}>{f[status]}</p>
+          )}
+        </div>
       </div>
     </form>
   );

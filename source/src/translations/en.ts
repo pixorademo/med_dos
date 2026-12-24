@@ -17,7 +17,7 @@ export const en: DeepString<typeof ar> = {
   },
   a11y: { skip: "Skip to main content" },
   language: { other: "العربية", label: "عرض هذه الصفحة بالعربية" },
-  footer: { rights: "© 2026 Med Dose (Jaraa Dawa). All rights reserved." },
+  footer: { rights: "© {year} Med Dose (Jaraa Dawa). All rights reserved." },
   meta: {
     home: { title: "Med Dose | Pharmaceutical supply and distribution in Saudi Arabia", description: "Saudi pharmaceutical company established in 2020, coordinating pharmaceutical supply and distribution for government and institutional healthcare." },
     about: { title: "About Med Dose | Saudi pharmaceutical company", description: "Saudi pharmaceutical company established in 2020, supplying pharmaceutical products to institutional healthcare and building international pharmaceutical partnerships." },

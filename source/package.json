@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node --env-file-if-exists=.env scripts/prerender.mjs",
     "build:preview": "tsc -b && vite build --mode preview --base ./ --outDir dist-preview",
     "preview": "vite preview",
+    "check": "node scripts/check.mjs",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
@@ -22,6 +23,8 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.6.3",
     "vite": "^6.0.0"

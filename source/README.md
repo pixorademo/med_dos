@@ -19,9 +19,15 @@ npm run dev        # local development at http://localhost:5173/
 npm run typecheck  # TypeScript only
 npm run build      # typecheck, build, then write every page as static HTML into dist/
 npm run preview    # serve dist/ locally
+npm run check      # browser checks on dist/: run it after every build, before publishing
 ```
 
 Node 22.9 or newer.
+
+`npm run check` opens all 12 pages at 390, 768, 1024 and 1440 px and looks for errors, broken images, sideways
+scrolling, heading order, small touch targets and accessibility problems (axe, WCAG 2.2 AA). It then tests the links,
+the menu, the language switch and the inquiry form; it never sends an inquiry. It needs a Chromium: run
+`npx playwright install chromium` once, or set `CHROMIUM_PATH`.
 
 ## Settings (environment variables or `.env`; see `.env.example`)
 - `BASE_PATH`: the folder the site is served from. `/med_dos/` on GitHub Pages

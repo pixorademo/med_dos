@@ -1,4 +1,4 @@
-import { Children, isValidElement, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import type { ChangeEvent, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 
 interface FieldBase {
   id: string;
@@ -7,7 +7,7 @@ interface FieldBase {
 }
 
 const control =
-  "min-h-13 w-full rounded-field border border-field bg-white px-4 py-2.5 text-base text-navy aria-[invalid=true]:border-2 aria-[invalid=true]:border-danger";
+  "min-h-13 w-full rounded-field border border-field bg-white px-4 py-2.5 text-base text-navy focus:border-navy focus:ring-1 focus:ring-navy aria-[invalid=true]:border-danger aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-danger";
 
 const describe = (id: string, error?: string) => ({
   id,
@@ -42,23 +42,30 @@ export function TextAreaField({ id, label, error, ...rest }: FieldBase & Textare
   );
 }
 
-/**
- * A native select can show only one line, which cuts off long topics on narrow screens. The selected
- * option's text is drawn in a layer over the select, where it can wrap, and the select grows to fit it.
- * The select stays the real control; only its own text is transparent.
- */
-export function SelectField({ id, label, error, children, ...rest }: FieldBase & SelectHTMLAttributes<HTMLSelectElement>) {
-  const selected = Children.toArray(children).find((c) => isValidElement<{ value?: unknown }>(c) && c.props.value === rest.value);
-  const text = isValidElement<{ children?: ReactNode }>(selected) ? selected.props.children : null;
+interface RadioCardsProps {
+  name: string;
+  legend: string;
+  value: string;
+  options: readonly { value: string; label: string }[];
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+}
+
+/** One choice out of a few, all visible at once. The radios are native, so arrow keys and forced colours work as usual. */
+export function RadioCards({ name, legend, value, options, onChange }: RadioCardsProps) {
   return (
-    <Field id={id} label={label} error={error}>
-      <div className="relative grid">
-        <select className={`${control} col-start-1 row-start-1 appearance-none pe-12 text-transparent [&>option]:text-navy`} {...describe(id, error)} {...rest}>{children}</select>
-        <span aria-hidden="true" className="pointer-events-none col-start-1 row-start-1 self-center border border-transparent px-4 py-2.5 pe-12 text-base text-navy">{text}</span>
-        <svg viewBox="0 0 12 8" aria-hidden="true" className="pointer-events-none absolute end-5 top-1/2 h-2 w-3 -translate-y-1/2 fill-none stroke-navy stroke-2">
-          <path d="M1 1.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+    <fieldset className="min-w-0">
+      <legend className="mb-2 text-[0.9375rem] font-semibold leading-[1.4] text-navy rtl:leading-[1.5]">{legend}</legend>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {options.map((o) => (
+          <label
+            key={o.value}
+            className="flex min-h-13 cursor-pointer items-center gap-3 rounded-field border border-field bg-white px-4 py-2.5 text-base leading-[1.4] text-navy transition-[background-color,border-color] duration-150 hover:bg-tint has-checked:border-navy has-checked:bg-teal-tint has-checked:font-semibold has-checked:ring-1 has-checked:ring-navy has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-navy"
+          >
+            <input type="radio" name={name} value={o.value} checked={o.value === value} onChange={onChange} className="size-5 shrink-0 accent-navy outline-none" />
+            {o.label}
+          </label>
+        ))}
       </div>
-    </Field>
+    </fieldset>
   );
 }

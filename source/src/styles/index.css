@@ -13,6 +13,12 @@
   @media (width >= 64rem) { font-size: 1.25rem; }
 }
 
+/* Hover and pressed styles that a disabled button does not take. */
+@custom-variant enabled-hover {
+  &:not(:disabled):hover { @media (hover: hover) { @slot; } }
+}
+@custom-variant enabled-active (&:not(:disabled):active);
+
 @layer base {
   @media (width >= 64rem) { :root { --spacing-header: 4.75rem; } }
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--spacing-header) + 1.5rem); }
@@ -35,4 +41,14 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
+}
+
+/* On paper: the text, without the navigation, and with navy bands turned into dark text on white. */
+@media print {
+  header button, header nav, footer nav, #mobile-nav, header a[hreflang], #inquiry-form { display: none !important; }
+  header { position: static !important; }
+  .on-navy, .on-navy * { background: none !important; color: #082d5b !important; }
+  section { padding-block: 1.5rem !important; min-height: 0 !important; }
+  li, tr, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
 }

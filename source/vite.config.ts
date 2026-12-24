@@ -38,14 +38,17 @@ function contentSecurityPolicy(contactEndpoint: string | undefined): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), "");
   // BASE_PATH is the folder the site is served from, e.g. "/med_dos/" on GitHub Pages. Default: the domain root.
   // Read from the environment or .env, like scripts/prerender.mjs, so both use the same value.
+  if (command === "build" && !isSsrBuild && !env.VITE_CONTACT_ENDPOINT)
+    console.warn("\nVITE_CONTACT_ENDPOINT is not set: the contact form will tell visitors that nothing was sent.\n");
   const basePath = env.BASE_PATH?.replace(/^\/+|\/+$/g, "");
   return {
     base: basePath ? `/${basePath}/` : "/",
     plugins: [react(), tailwindcss(), contentSecurityPolicy(env.VITE_CONTACT_ENDPOINT)],
+    define: { __BUILD_YEAR__: JSON.stringify(String(new Date().getFullYear())) },
     resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   };
 });

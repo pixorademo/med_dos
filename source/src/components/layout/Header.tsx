@@ -74,6 +74,16 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // A tap or click outside the header closes the drawer.
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!(e.target as Element).closest("header")) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
+  }, [open]);
+
   const compact = scrolled || open;
   return (
     <header className={`sticky top-0 z-30 bg-white transition-shadow ${scrolled || open ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}>

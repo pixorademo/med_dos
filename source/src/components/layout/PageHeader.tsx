@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
 import { ImageContainer } from "@/components/ui/ImageContainer";
 import { container } from "@/components/ui/SectionContainer";
+import type { ResponsiveImage } from "@/data/images";
 
 interface PageHeaderProps {
   title: string;
   text?: string;
   action?: ReactNode;
-  image?: { src: string; width: number; height: number };
+  image?: ResponsiveImage;
   imageAlt?: string;
 }
 
-/** Opening band of the inner pages: title on navy, with a capsule-shaped picture where there is one. */
+/** Opening band of the inner pages: title on navy, with a rectangular picture where there is one. */
 export function PageHeader({ title, text, action, image, imageAlt = "" }: PageHeaderProps) {
   return (
     <section aria-labelledby="page-title" className="on-navy overflow-hidden bg-navy">
@@ -20,7 +21,7 @@ export function PageHeader({ title, text, action, image, imageAlt = "" }: PageHe
           {text && <p className="lead mt-4 max-w-prose text-white/85 lg:mt-6">{text}</p>}
           {action && <div className="mt-8">{action}</div>}
         </div>
-        {image && <ImageContainer image={image} alt={imageAlt} priority className="aspect-[2/1] w-full rounded-media" />}
+        {image && <ImageContainer image={image} alt={imageAlt} priority sizes="(width >= 80rem) 34.5rem, (width >= 64rem) 46vw, (width >= 40rem) 94vw, 125vw" className="aspect-[3/2] w-full rounded-media sm:aspect-[2/1]" />}
       </div>
     </section>
   );

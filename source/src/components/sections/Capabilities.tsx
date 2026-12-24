@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { TextLink } from "@/components/ui/Button";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { capabilityIds } from "@/data/capabilities";
@@ -20,7 +21,7 @@ export function Capabilities() {
           {c.items.map((item, i) => (
             <li
               key={capabilityIds[i]}
-              className="group relative grid gap-y-2 border-b border-line py-6 transition-[background-color] duration-150 hover:bg-white sm:grid-cols-[4.5rem_1fr] sm:px-4 lg:py-8"
+              className="group relative grid gap-y-2 border-b border-line py-6 transition-[background-color] duration-150 hover:bg-white pe-10 sm:grid-cols-[4.5rem_1fr] sm:px-4 sm:pe-16 lg:py-8"
             >
               <span aria-hidden="true" className="text-[1.375rem] font-semibold leading-[1.35] text-teal-text">
                 {String(i + 1).padStart(2, "0")}
@@ -34,6 +35,7 @@ export function Capabilities() {
                 </Link>
               </h3>
               <p className="sm:col-start-2">{item.text}</p>
+              <ArrowIcon className="absolute end-0 top-1/2 -translate-y-1/2 text-teal-text sm:end-6" />
             </li>
           ))}
         </ol>

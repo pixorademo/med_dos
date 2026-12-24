@@ -4,25 +4,33 @@
  * Set SITE_URL (e.g. https://example.com) to also emit canonical, hreflang, share image and sitemap.xml.
  * BASE_PATH (e.g. /med_dos/) is the folder the site is served from; it must match the vite build.
  */
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const dist = join(process.cwd(), "dist");
 const server = join(process.cwd(), "dist-server");
-const { render, metaFor, organizationSchema, pageKeys, pathFor, alternatePath, languageOf } =
+const { render, metaFor, schemaFor, pageKeys, pathFor, alternatePath, languageOf } =
   await import(pathToFileURL(join(server, "entry-server.js")).href);
 
 const site = process.env.SITE_URL?.replace(/\/+$/, "");
 const basePath = process.env.BASE_PATH?.replace(/^\/+|\/+$/g, "");
 const base = basePath ? `/${basePath}/` : "/";
 const template = await readFile(join(dist, "index.html"), "utf8");
+// The hero heading's font, one file per script, so the first text appears in the right face (design-system.md 2.1).
+const assets = await readdir(join(dist, "assets"));
+function headingFont(lang) {
+  const file = assets.find((f) => f.startsWith(`ibm-plex-sans-arabic-${lang === "ar" ? "arabic" : "latin"}-600-normal-`) && f.endsWith(".woff2"));
+  if (!file) throw new Error(`No 600 font file for "${lang}" in dist/assets`);
+  return `${base}assets/${file}`;
+}
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function page(path) {
   const lang = languageOf(path);
   const { title, description } = metaFor(path);
   const head = [
+    `<link rel="preload" as="font" type="font/woff2" href="${headingFont(lang)}" crossorigin />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${lang === "ar" ? "جرعة دواء" : "Med Dose"}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
@@ -30,7 +38,7 @@ function page(path) {
     `<meta property="og:locale" content="${lang === "ar" ? "ar_SA" : "en_US"}" />`,
     `<meta property="og:locale:alternate" content="${lang === "ar" ? "en_US" : "ar_SA"}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<script type="application/ld+json">${JSON.stringify(site ? { ...organizationSchema, url: `${site}/`, logo: `${site}/branding/favicon-512.png` } : organizationSchema)}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(schemaFor(path, site)).replace(/</g, "\\u003c")}</script>`,
   ];
   if (path === "/404") head.push(`<meta name="robots" content="noindex" />`);
   if (site && path !== "/404") {

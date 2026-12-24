@@ -21,7 +21,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="on-navy bg-navy">
       <div
-        className={`${container} grid items-center gap-12 pb-12 pt-16 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-20 lg:min-h-[40rem] lg:pb-24 lg:pt-28`}
+        className={`${container} grid items-center gap-12 pb-12 pt-16 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-20 lg:min-h-[40rem] lg:pb-24 lg:pt-36 xl:pt-28`}
       >
         <div className="max-w-[38rem] md:col-span-6 lg:col-span-7 lg:max-w-none">
           <h1 id="hero-title" className={`text-white ${titleSize[lang]}`}>{t.hero.title}</h1>
@@ -39,7 +39,8 @@ export function Hero() {
           image={images.hero}
           alt={t.hero.imageAlt}
           priority
-          className="aspect-[4/5] w-full max-w-[17rem] justify-self-center rounded-pill bg-navy-deep object-[90%_50%] md:col-span-6 md:max-w-none md:justify-self-end lg:col-span-5 lg:max-w-[24rem] xl:max-w-[27rem]"
+          sizes="(width >= 80rem) 27rem, (width >= 64rem) 24rem, (width >= 48rem) 44vw, 17rem"
+          className="aspect-[4/5] w-full max-w-[17rem] justify-self-center rounded-pill bg-navy-deep md:col-span-6 md:max-w-none md:justify-self-end lg:col-span-5 lg:max-w-[24rem] xl:max-w-[27rem]"
         />
       </div>
     </section>

@@ -15,7 +15,7 @@ export function Contact({ page = false }: { page?: boolean }) {
           <div className="lg:col-span-7 lg:pe-12">
             <h2 id="contact-title">{c.title}</h2>
             <p className="lead mt-4 max-w-[34rem] lg:mt-6">{c.pageText}</p>
-            <ButtonLink to={to("contact", "inquiry-form")} className="mt-8 w-full sm:w-auto">{c.homeCta}</ButtonLink>
+            <ButtonLink to={to("contact", "inquiry-form")} arrow className="mt-8 w-full sm:w-auto">{c.homeCta}</ButtonLink>
           </div>
           <address className="border-t border-line pt-6 not-italic lg:col-span-5">
             <p className="text-lg font-semibold leading-[1.4] text-navy rtl:leading-[1.55]">{t.brand.full}</p>

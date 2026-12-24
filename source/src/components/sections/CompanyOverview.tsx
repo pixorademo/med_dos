@@ -29,7 +29,7 @@ export function CompanyOverview({ detailed = false, action }: { detailed?: boole
             </ul>
             {action && <div className="mt-8">{action}</div>}
           </div>
-          <ImageContainer image={images.vials} alt={a.imageAlt} className="aspect-[4/3] w-full rounded-media object-[40%_50%] lg:col-span-5" />
+          <ImageContainer image={images.vials} alt={a.imageAlt} sizes="(width >= 80rem) 29.5rem, (width >= 64rem) 38vw, 94vw" className="aspect-[4/3] w-full rounded-media lg:col-span-5" />
         </div>
       </SectionContainer>
     );
@@ -44,7 +44,7 @@ export function CompanyOverview({ detailed = false, action }: { detailed?: boole
           <p className="lead mt-4 max-w-prose lg:mt-6">{a.text}</p>
           {action && <div className="mt-8">{action}</div>}
         </div>
-        <ImageContainer image={images.vials} alt={a.imageAlt} className="aspect-[4/3] w-full rounded-media object-[40%_50%] md:col-span-5" />
+        <ImageContainer image={images.vials} alt={a.imageAlt} sizes="(width >= 80rem) 29.5rem, (width >= 48rem) 38vw, 94vw" className="aspect-[4/3] w-full rounded-media md:col-span-5" />
       </div>
     </SectionContainer>
   );

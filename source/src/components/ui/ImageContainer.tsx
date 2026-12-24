@@ -1,23 +1,30 @@
+import type { ResponsiveImage } from "@/data/images";
+
 interface ImageContainerProps {
-  image: { src: string; width: number; height: number };
+  image: ResponsiveImage;
   alt: string;
+  /** Rendered width at each breakpoint, so the browser picks the smallest file that stays sharp. */
+  sizes: string;
   priority?: boolean;
-  /** Mirror in Arabic, so the subject stays on the far side of the text. */
-  mirror?: boolean;
   className?: string;
 }
 
-export function ImageContainer({ image, alt, priority = false, mirror = false, className = "" }: ImageContainerProps) {
+export function ImageContainer({ image, alt, sizes, priority = false, className = "" }: ImageContainerProps) {
   // React 18 only accepts this attribute in lowercase.
   const loadingHint = { fetchpriority: priority ? "high" : "auto" };
+  // `sizes` and `srcSet` come before `src`, so no browser starts on the fallback file first.
   return (
     <img
-      {...image}
       {...loadingHint}
-      alt={alt}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      className={`object-cover ${mirror ? "rtl:-scale-x-100" : ""} ${className}`}
+      sizes={sizes}
+      srcSet={image.srcSet}
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={alt}
+      className={`bg-tint object-cover ${className}`}
     />
   );
 }
